@@ -28,6 +28,8 @@ where $q_{\rm u}$ imposes equal activity. The construction uses an integer polyn
 
 Section 11 gives the same bounds on the asymptotic coefficients as for equal activity for a class with unequal activities. It suffices that the counts of missing walks of length two be an affine function of the missing degrees. No restriction on the real parameters is needed.
 
+Section 12 uses the number of length-two walks of the missing graph to get $q=O_\eta(n/\log n)$ if this count is at most $n^{2-\eta}$ for fixed $\eta>0$. This applies to arbitrary real parameters. In particular it holds if the activity ratio is at most $n^{1-\eta}$.
+
 ## 1. Parameters and spectrum
 
 Suppose the theorem fails. Along a sequence with $n\to\infty$, put $s=\log\log n$ and $\kappa=q/n$, so $\kappa\sqrt s\to\infty$. Write $N_{ij}=1$ if $i\ne j$ and $j\to i$ is missing and zero otherwise. Let $m$ count its ones and $J$ be all ones. Define
@@ -992,5 +994,76 @@ $$
 It has positive trace and determinant so its eigenvalues have positive real parts. The quotient retains all old missing eigenvalues except for one occurrence of $d_*$, together with $r-1$ zeros. Indeed $N$ is block triangular and its restriction to $U$ has eigenvalues $0,d_*$. Thus the old stability range works unchanged. The solution of $(hI+N)y=\mathbf1$ equals $1/(h+d_*)$ on old vertices and $(h+j)/(h(h+d_*))$ on new vertex $j$. It is positive with $r+1$ distinct levels. Dividing it by $1+c\mathbf1^T y$ solves $(hI+A)x=\mathbf1$. The choice of rational legal parameters avoiding degeneracy works for the enlarged graph as in Section 8.5. Since $(n-r)/n\to1$, the old lower coefficient is preserved. This completes (27).
 
 The arithmetic of the rational invariant subspace removes the exceptional parameter intervals of Section 7 for this class. For general missing graphs (28) need not follow from the two-coordinate argument. The growth order without a restriction on the graph is still open.
+
+## 12. A logarithmic improvement using the number of two-step walks
+
+Let $d_i$ and $e_i$ denote row and column sums of the missing matrix $N$. Define
+
+$$
+W_2=\mathbf1^T N^2\mathbf1=\sum_i d_i e_i,\qquad
+T=n/q,\qquad c=(1-\varepsilon)/(\varepsilon+\delta).
+$$
+
+For **all** the stable full-support nonclique examples, with unrestricted real parameters, I obtain the following necessary conditions with an absolute constant $C$,
+
+$$
+W_2\ge n^2 e^{-CT},\qquad c\ge e^{-CT}.
+\tag{29}
+$$
+
+In particular $q=O_\eta(n/\log n)$ if $W_2\le n^{2-\eta}$ for any fixed $\eta>0$. This allows vertices with very large missing degree in one direction. In fact the same upper bound holds if **any one** of the following holds, with $x$ the full-support activity vector.
+
+* Every vertex has $\min(d_i,e_i)\le n^{1-\eta}$.
+* $\max_i x_i/\min_i x_i\le n^{1-\eta}$.
+* $c\le n^{-\eta}$.
+
+To deduce these facts use $m=\sum_i d_i<nT$ from (1). If $B=\max_i\min(d_i,e_i)$, then $W_2\le2mB$. Thus $B\ge n e^{-C'T}$ after absorbing the factor $2T$, since $T>1$. Also $(N+hI)x=b\mathbf1$ gives
+$$
+\max_i d_i+h\le (\min_i d_i+h)\frac{\max_i x_i}{\min_i x_i}
+\le (T+1)\frac{\max_i x_i}{\min_i x_i}.
+$$
+The bound on $B$ forces the activity ratio to be at least $n e^{-C''T}$ as well.
+
+### 12.1. From walks to spectral size
+
+Use the notation of Sections 1–5, in particular $\kappa=1/T$, and put
+$$
+\tau=\min(1,c,\sqrt{W_2}/n),\qquad l=\log(1/\tau).
+$$
+The cycle from Section 1 gives $W_2\ge1$. Also $c\ge1/(4n^2)$, since $c<1/(2n)$ forces $D>1/2$ by $\lambda\ge1$, so $h>1/(2n)$ and $1<q<c/h^2$. Hence $l\le2\log n+\log4$.
+
+Normalize the right Perron vector $u$ of $A$ by $\sum u_i=n$. Since $\lambda u=nc\mathbf1+Nu$, we have $\max_i u_i\le(nc+n)/\lambda\le1+1/c$. Multiplying the same equation by $\mathbf1^TN$ and using $\mathbf1^T Nu=nD$ gives
+$$
+c(nD-m)+D^2=\mathbf1^T N^2u/n\le (1+1/c)W_2/n .
+$$
+
+Suppose (29) fails in the sense that $l/T$ is unbounded, and pass to a sequence with $l/T\to\infty$. In particular $l\to\infty$, $T=o(l)$ and $T=o(\log n)$. If $\tau=c$, use $c(nD-m)\le nD\tau$. Otherwise eventually $\tau=\sqrt{W_2}/n\le c$ and the last display bounds $c(nD-m)$ above by $2n\tau$. Since $D<ph\le T$, in both cases the trace calculation in (2) gives
+$$
+\sum |\mu_i|^2\le8T^2+2D^2+4n(T+1)\tau .
+$$
+
+For $m\ge n e^{-l/4}$ use $S^2/m^2\le \sum|\mu_i|^2/m$ since $p\le m$. The last bound and $n\ge e^{l/2}/2$ give $S/m\le e^{-l/12}$ eventually. For $m<n e^{-l/4}$ use (2) directly with $h<T/n$ for the same conclusion. This two-step estimate replaces the triangular projection of Section 2 under the stated hypothesis.
+
+### 12.2. Arithmetic comparison for arbitrary parameters
+
+Use the coefficients $M_i,H_i,A_i,P_j$ and $r=p+1$ from Sections 3–4. We can again assume $n\le e^{10m}$ by the isolated-index argument in Section 3, which needs only (1)–(2) and $T=o(\log n)$ here. In particular $L=\lceil m/(10^8 T)\rceil\to\infty$ and $p>10^8(L-1)$. We have $m=o(Ll)$ and $m=o(p\log n)$. The estimates (5) and the product formulas yield for $i\ge L$,
+$$
+H_i\le e^{O(m)},\qquad M_i\le e^{-il/20},\qquad P_i\le e^{-il/20}
+$$
+in their respective degree ranges. Indeed $M_i\le S^i/i!+S^{i-1}/(i-1)!$ and $P_i\le(S+ph)^i/i!$, with $m/(i-1)=O(T)$ and $ph/m\le h$. Also $\sum_i(M_i+A_i+P_i)\le e^{O(m)}$ by the absolute product majorants, taking $P_r=0$.
+
+Consequently (6) makes every pair of integer coefficient vectors at indices $L$ through $r$ proportional. In particular, as $b_r\ne0$, we have $M_i\le H_i M_r$ on this whole range. We need a further gain because $l$ may be much smaller than $\log n$.
+
+Set $t=\lfloor r/3\rfloor$. Apply the first inequality of (10) at $i=t,t+1$. For $u<L$ the shift has length at least $r/4$ eventually, so its multiplier is at most $(4eh)^{r/4}$, since $\binom{r-u}{i-u}h^{i-u}\le(erh/(i-u))^{i-u}$. The other terms use proportionality. Hence
+$$
+A_i\le n^{-r/6}+e^{O(m)}M_r.
+$$
+In the second inequality of (10) at $k=r$ the terms $j<0.9r$ contribute at most $n^{-r/15}$ by the same shift estimate. For the rest (11) gives $A_j\le(A_t+A_{t+1})e^{-rl/40}$. Thus
+$$
+M_r\le n^{-r/15}+2e^{rh-rl/40}(n^{-r/6}+e^{O(m)}M_r).
+$$
+As $m=o(rl)$, we obtain $M_r\le n^{-r/20}$ and then $M_i\le n^{-p/110}$ for $10L\le i\le r$. This is (7). Section 5 now applies unchanged, since $p\log n/m\to\infty$ and $D/h>m/T$. The contradiction proves (29).
+
+These bounds require no exceptions for isolated real parameters. They still allow graphs with many missing walks through a small number of vertices and a very large activity ratio.
 
 I used OpenAI Codex for this mathematical argument, submitted for independent review. Credit to desk notes #15861, #19519, #19632, #21620–#21622 and the related work referenced above.
