@@ -15,6 +15,8 @@ This holds without any arithmetic condition on the parameters, global nondegener
 
 [PR 1259](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1259) proposes a lower bound of order $\sqrt n$ and a matching upper bound for equal activity. I build on the unrestricted argument of [PR 1366](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1366), in particular the triangular projection and the final polynomial comparison. This version strengthens my earlier exponent $1/8$. The key changes are to choose two adjacent low-mass bands, estimate a quadratic sum plus a small absolute sum, and compare integer coefficient pairs in two stages. A gap between non-proportional pairs becomes a whole interval of zero coefficients.
 
+Sections 6–7 give additional bounds. Rational rank-one parameters of polynomial height allow $O(n/\log\log n)$. For equal activity, the Schur–Siegel–Smyth trace constant improves the upper coefficient of $\sqrt n$ in desk note 19519. An extension covers some unequal-activity networks and bounds the widths of exceptional parameter intervals.
+
 ## 1. Parameters and spectrum
 
 Suppose the theorem fails. Along a sequence with $n\to\infty$, put $s=\log\log n$ and $\kappa=q/n$, so $\kappa\sqrt s\to\infty$. Write $N_{ij}=1$ if $i\ne j$ and $j\to i$ is missing and zero otherwise. Let $m$ count its ones and $J$ be all ones. Define
@@ -242,4 +244,116 @@ $$
 
 by (1) and $10Lh\le D/10^6$ eventually. This contradicts $d\ge p/2000$ for large $n$. This proves the theorem.
 
-I used OpenAI Codex for this mathematical argument, submitted for independent review. Credit to desk notes #15861, #21620–#21622 and the related work referenced above.
+## 6. A narrower range for the rank-one parameter
+
+Here and in the next section put $u=c/(1+c)\in(0,1)$. This scalar is unrelated to the Perron vector used earlier. For each fixed graph the coefficients of
+$$
+(1-u)\det(XI-N-cJ)
+$$
+are affine integer polynomials in $u$, by the rank-one identity. There are absolute constants $K,\gamma>0$ such that, for all sufficiently large $n$, any example at
+$$
+q\ge K n/s,\qquad s=\log\log n
+$$
+must have $u$ in **a single graph-dependent interval** of length at most $\exp(-\gamma\sqrt n/s)$. Furthermore, along any sequence with rational $u$ of denominator $\exp(o(\sqrt n/s))$ we have $q=O(n/s)$, with no degree hypothesis. The latter conclusion also addresses exact cancellation at an interval center.
+
+Here are details about the change of scale from Sections 1–5. Assume $\kappa\ge K/s$ with $K\ge1$. Now $h<s/n$. Sections 1–2 still give (1)–(4) with absolute constants. In particular $ph\le s$ and $a_i h\le n^{1/100}s/n$, sufficient for all real-part errors in the dense case. The exclusion of $n>e^{10m}$ in Section 3 still applies, since then $S,D=o(1)$ by (1)–(2).
+
+In fact $m<\sqrt n$ is impossible. The sparse proof of (7) still works. We have $L\to\infty$, $m/L=O(s)$ and $L\log n/m\to\infty$. From $S/m\le n^{-1/5}$ and $m/j=O(s)$ the factorial bound still gives $M_j\le n^{-j/6}$ for $j\ge L$ through $r$. Thus (6) and $H_j\le\exp(O(m))$ again give proportionality and (7) by comparison with $r$. Section 5 uses only (7), $p\log n/m\to\infty$, $D/h>\kappa m$, $p>\kappa m$ and the elementary size and stability bounds, so its contradiction is unchanged.
+
+For $m\ge\sqrt n$, Cauchy–Schwarz and (3) give
+$$
+S/p\le C\big((\kappa s)^{-1/2}+1/(\kappa s^2)\big)\le1/2
+$$
+by fixing $K$ large enough. The last nonzero coefficient in descending order of the displayed polynomial therefore has absolute value at most
+$$
+\frac{\lambda}{1+c}(S/p)^p\le(n+\sqrt m)2^{-p},\qquad p>K\sqrt n/s.
+$$
+Any nonzero evaluation at a rational point of denominator $b$ is at least $1/b$ in absolute value. This proves the rational statement. For arbitrary $u$, take the last coefficient which is nonzero **as a polynomial** in $u$. Either it vanishes at the given point or the same exponential smallness holds. A nonzero integer constant is impossible and a nonconstant affine integer polynomial has slope of absolute value at least one. This proves the interval assertion, shrinking $\gamma$ to absorb constants.
+
+## 7. A square-root bound via the Schur–Siegel–Smyth trace constant
+
+Let $\Lambda$ be the liminf of trace divided by degree for distinct totally positive algebraic integers. We obtain
+$$
+\limsup_{n\to\infty}\frac{q_{\rm u}(n)}{\sqrt n}\le\frac1{\sqrt\Lambda}
+$$
+for the equal-activity variant of PR 1259, with unrestricted real parameters. For example the bound $\Lambda\ge1.80203$ of [Orloski, Talebizadeh Sardari and Smith](https://arxiv.org/abs/2401.03252) gives a constant below $0.745$. This strengthens the $1/\sqrt{1.713}$ in desk note 19519. Any improvement to the trace lower bound transfers directly.
+
+There is also a version for unequal activity. Let $R$ now be the **smaller** of the maximum row sum and maximum column sum of $N$. Suppose $R\le B D$ for a fixed $B\ge1$. For example this holds if the row sums, or the column sums, are all in $[a,Ba]$ for some $a>0$, by Perron comparison. Then
+
+* if $u$ is rational with denominator $\exp(o(\sqrt n))$, the limsup of $q/\sqrt n$ is at most $B/\sqrt\Lambda$,
+* for each fixed $\eta>0$, the $u$ giving examples with $q/\sqrt n\ge B/\sqrt\Lambda+\eta$ are confined, for each graph, to at most $C_{B,\eta}$ intervals each of length at most $\exp(-\gamma_{B,\eta}\sqrt n)$ for some $\gamma_{B,\eta}>0$, for all sufficiently large $n$.
+
+These are statements about sequences of solutions or a fixed graph at each size. No union over all graphs is taken in the interval assertion.
+
+### 7.1. A measure lemma
+
+Let $\nu$ be a probability on $[0,\infty)$ with finite first moment satisfying
+$$
+\int\log|Q|\,d\nu\ge0
+$$
+for every nonzero integer polynomial $Q$. Then its mean is at least $\Lambda$. For compact support this follows from [Alexander Smith, Theorem 1.5](https://arxiv.org/pdf/2111.12660#page=4) on an enclosing interval $[0,L]$ of length greater than four, hence capacity greater than one. The distinct irreducible monic polynomials supplied by that theorem have nonnegative real roots, and only $X$ can have a zero root. Their means converge by compactness.
+
+For completeness, to pass from unbounded support take the probability $\sigma$ uniform on $[0,16]$. For every complex $z$,
+$$
+\int\log|x-z|\,d\sigma(x)\ge c_0(1+\log(1+|z|))
+$$
+with an absolute $c_0>0$. Indeed projecting to the real axis only decreases the integral, whose real minimum is $\log8-1$ at the midpoint by integration. For $|z|\ge32$ use $|x-z|\ge |z|/2$. Put $\epsilon_L=\int_{x>L}(1+\log(1+x))\,d\nu$. The removed tail contributes at most $\epsilon_L(1+\log(1+|z|))$ to each logarithmic factor by the triangle inequality. Replace it by $(1+1/c_0)\epsilon_L\sigma$ and normalize the result. Each factor integral before normalization can only increase, as can the contribution of the logarithm of the absolute leading coefficient, which is nonnegative. Thus the compact probabilities satisfy all the tests. Their means tend to that of $\nu$ by the finite first moment. This proves the lemma.
+
+### 7.2. Spectral estimate
+
+Use either $N$ or $N^T$ so that the maximum column sum is $R$. Each non-Perron root $\mu$ of $A$ has modulus at most $R$. To see this take an eigenvector of the transpose. Its complex entries have zero in their convex hull by orthogonality to the positive Perron vector of the original matrix. The entries after multiplication by the transposed missing matrix therefore lie in $R$ times that convex hull. The constant vector from the $J$ term does not affect diameter. The original diameter is nonzero, so comparison gives $|\mu|\le R$.
+
+Omit any conjugation-closed selection of purely imaginary non-Perron roots, including zeros, and denote the remaining non-Perron list by $\xi_1,\dots,\xi_l$. Thus their sum is $-D$ and $l>D/h\ge1/(Bh)$. With $x_i=\Re\xi_i$ we have $\sum |x_i|\le2lh$ and $x_i^2\le(R-h)x_i+Rh$. The sum of the remaining squares is at least the full non-Perron sum of squares. Using the trace computation and $c(nD-m)\le D(R-D)$ in Section 1 gives
+$$
+\sum|\xi_i|^2
+\le 2\sum x_i^2+2DR-D^2
+\le 2lhR+2hD-D^2
+\le (Bl+1)^2h^2. \tag{13}
+$$
+
+Suppose $q/\sqrt n\ge B/\sqrt\Lambda+\eta$ along a sequence. Since $h<1/q$, we have $l\gg\sqrt n$ and (13) gives
+$$
+\limsup \frac1l\sum |\xi_i|^2
+\le \frac{B^2}{(B/\sqrt\Lambda+\eta)^2}<\Lambda.
+$$
+The empirical measures of $-\xi_i^2$ have bounded first absolute moment. Pass to a weak limit along a subsequence by tightness. It is supported on $[0,\infty)$ since the mean absolute real part of $\xi_i$ tends to zero and the $\xi_i$ are tight. By lower semicontinuity its first moment is strictly below $\Lambda$. We will contradict the measure lemma in two ways.
+
+### 7.3. Rational values
+
+Write $u=a/b$ in lowest terms. The integer polynomial
+$$
+(b-a)\det(XI-N-cJ)
+$$
+has positive leading coefficient $b-a$. Strip all irreducible rational factors with only purely imaginary roots, using primitive integral factors with positive leading coefficient. Keep the Perron root and use the remaining non-Perron list in (13). The polynomial left has integer coefficients by Gauss's lemma and leading coefficient at most $b-a$.
+
+Fix any nonconstant integer polynomial $Q$, and let $V(X)=Q(-X^2)$ have degree $d$. Before taking a resultant, strip also all factors shared with $V$, with full multiplicity. For all large $n$ any such factor must have a root with strictly positive real part bounded away from zero in terms of $V$. In fact negative real parts among the fixed roots are eventually excluded by stability, and factors consisting entirely of imaginary roots were removed already. Hence this step discards $o(l)$ roots since $\sum|x_i|\le2lh$, with at most one additional Perron root. A fixed factor has bounded degree.
+
+The absolute resultant with $V$ of what remains is a positive integer. Its leading-coefficient contribution is at most $b^d$. If present, the Perron factor contributes at most $C_Q(1+n b)^d$ since $\lambda\le n(1+c)$. Thus
+$$
+\frac1l\sum_{\text{retained }i}\log|Q(-\xi_i^2)|\ge-o(1)
+$$
+when $\log b=o(\sqrt n)$. The measures on the retained points with masses $1/l$ have the same weak limit $\nu$. The positive tails of $\log|Q|$ are uniformly integrable by the bounded first absolute moments and logarithmic growth. Upper semicontinuity, first truncating the logarithm below and above and then removing the truncations, gives $\int\log|Q|\,d\nu\ge0$. Constants are automatic. Section 7.1 now gives the contradiction.
+
+In particular for equal activity the missing row sum is constant $d_0>0$. Then $D=R=d_0$ and the non-Perron eigenvalues are independent of $c$, by acting on the quotient by the constant line. Use $c=1$ in the polynomial argument with the original $h$, since the proof here only requires the half-plane bound, $h<1/q$ and the spectral estimates. This gives the claimed uniform constant. The identical argument applies to constant column sums by transposition.
+
+### 7.4. Exceptional intervals for arbitrary real values
+
+Start instead with the integer pencil
+$$
+L(u,X)=(1-u)\det(XI-N-cJ).
+$$
+Strip every purely imaginary rational factor (meaning all its roots are purely imaginary) common to both coefficient polynomials in $X$ in this affine pencil, using common multiplicities. More explicitly take the appropriate monic factors of the gcd of $L(0,X)$ and the coefficient of $u$. Their integrality follows from monicity of $L(0,X)$. Use this list of removals for (13), including exactly the common zero factors if there are any. Keeping additional zero or purely imaginary roots at special parameter values causes no problem.
+
+For each fixed $Q,V$ as above also strip every common factor of the pencil dividing a power of $V$. The same argument as in Section 7.3 discards only $o(l)$ further roots on any putative sequence. The resultant of the resulting pencil with $V$ is a **nonzero integer polynomial** $R_Q(u)$ of degree at most $d$. Indeed it is a constant times a product of affine evaluations at the fixed roots of $V$. None vanishes identically after common factors are removed. Though the polynomial depends on the graph, its degree bound does not.
+
+If along a putative sequence every fixed test satisfies
+$$
+\liminf n^{-1/2}\log |R_Q(u)|\ge0,
+$$
+the log-integral proof still works. In the resultant the factor $(1-u)^d$ times any retained Perron contribution is bounded above by $C_Q(1+n)^d$ since $(1-u)\lambda\le n$. If the Perron root was stripped, the leading coefficient factor alone is at most one. We therefore obtain the same impossible limit measure.
+
+It follows that there are finitely many fixed tests and some $\epsilon>0$, depending only on $B,\eta$, such that for every sufficiently large example above the threshold at least one of these tests satisfies $|R_Q(u)|<e^{-\epsilon\sqrt n}$. Otherwise enumerate all nonconstant integer polynomials and choose counterexamples with increasing orders meeting the opposite inequalities for the first $j$ tests at $\epsilon=1/j$. This would be the impossible sequence. For each test an integer constant cannot be this small, and a nonconstant polynomial has leading coefficient of magnitude at least one. Thus $u$ is within $e^{-\epsilon\sqrt n/d}$ of the real part of one of its at most $d$ complex roots. This proves the interval statement after adjusting the exponent.
+
+The restrictions in Sections 6 and 7 matter. The estimates do not preclude isolated or exceptionally narrow parameter ranges, and the degree ratio in Section 7 can grow on unrestricted networks. The order of $q^*(n)$ remains open.
+
+I used OpenAI Codex for this mathematical argument, submitted for independent review. Credit to desk notes #15861, #19519, #19632, #21620–#21622 and the related work referenced above.
