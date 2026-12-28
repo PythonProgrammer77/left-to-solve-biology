@@ -34,6 +34,8 @@ Section 13 proves square-root growth with $c=1$ in the class having at least $n$
 
 Section 14 proves that the Section 7 constant is exactly sharp if the missing matrix may instead be nonnegative rational with integral characteristic polynomial and positive constant integer row sum. The binary realization question remains open.
 
+Section 15 uses a log determinant averaged over a real interval. For bounded numbers of occupied dyadic scales of missing input counts **or** missing output counts it proves $q=O(n/\log n)$ even for arbitrary real parameters. For example with two occupied scales on one side and rational $c$ of polynomial height, $q=O(n^{3/4}(\log n)^{1/4})$. It imposes no activity regularity or upper bound on the number of two-step walks.
+
 ## 1. Parameters and spectrum
 
 Suppose the theorem fails. Along a sequence with $n\to\infty$, put $s=\log\log n$ and $\kappa=q/n$, so $\kappa\sqrt s\to\infty$. Write $N_{ij}=1$ if $i\ne j$ and $j\to i$ is missing and zero otherwise. Let $m$ count its ones and $J$ be all ones. Define
@@ -1308,3 +1310,162 @@ $$
 Letting $\gamma$ decrease to $\sqrt b$ and $\eta$ tend to zero proves (36).
 
 The last row of the normalized companion can be far outside the binary range. Replacing a large entry by copies of a vertex has a cost in the network order. The construction gives no estimate making that cost negligible. Thus the spectral constant is attained in the relaxation, while the two bounds for equal-activity binary networks in Sections 7 and 10 remain distinct.
+
+## 15. A spectral estimate by the number of large rows
+
+Here is a way to handle very uneven degrees, including a few groups of hubs. No condition on how the graph connects the groups is needed. Let $t$ be the smaller of the numbers of dyadic intervals $[2^j,2^{j+1})$, $j\ge0$, occupied by positive row sums and by positive column sums of $N$. In particular, if either list has at most $t_0$ distinct positive entries, then $t\le t_0$. Zeros have no cost.
+
+**Theorem.** For all real parameters in Liu's problem,
+$$
+q=O\left(\frac{4^t n}{\log n}\right). \tag{40}
+$$
+In particular this is $O(n/\log n)$ for bounded $t$, even if the number of two-step walks exceeds $n^2$ and even if the activity ratio is unbounded.
+
+For fixed $t_0\ge2$ and $t\le t_0$, there is a polynomial improvement. Suppose one of the following holds for $u=c/(1+c)$.
+
+* The number $u$ is rational of denominator at most $n^K$ for fixed $K$. Set $s=1$.
+* For fixed $s\ge2$ and $b_0>0$ we have $|u-A/B|\ge b_0 B^{-s}$ for every integer $A$ and positive integer $B$.
+
+With $l=2^{t_0-1}$ we have
+$$
+q=O\left(n^{1-1/((s+1)l)} (\log n)^{(l-1)/((s+1)l)}\right). \tag{41}
+$$
+Thus two occupied scales, including any two distinct positive missing degrees on one side, give $O(n^{3/4}(\log n)^{1/4})$ for the rational case. Neither a lower nor an upper constant bound on $c$ is required. In (41) constants may depend on the fixed parameters of the respective hypothesis and on $t_0$.
+
+### 15.1. A bound on the entire spectrum
+
+Use $m,p,\mu_j,D,\lambda,h$ from Section 1 and write $T=n/q$, so $T>1$, $h<T/n$, $m<pT$. Fix any $a\ge1$. Write $k$ for the number of rows of $N$ of sum greater than $a$. Then
+$$
+\sum_{j=1}^p\log(1+|\mu_j|^2/a^2)
+\le C\big((k+3)\log(2n)+ph/a\big). \tag{42}
+$$
+The same holds counting columns, since transposition preserves the spectral data. We use the fixed point of the original graph for (1) and the existence of a cycle. No fixed point on the transpose is needed.
+
+The proof gives a more precise version. Let $d_i$ be the row sums. Then
+$$
+\sum_{j=1}^p\log(1+|\mu_j|^2/a^2)
+\le C\left(\log(2n)+\frac{ph}a+\sum_{d_i>a}\log(1+d_i/a)\right). \tag{43}
+$$
+The sum over only the large rows is essential.
+
+Set $I=[1/4,1/2]$ and average over $t'\in I$ with uniform probability. For every complex $w$,
+$$
+\mathbb E\log|1-t'w|\ge \tfrac1{32}\log(1+|w|^2)-C(\Re w)_+. \tag{44}
+$$
+Indeed write $x=(\Re w)_+$. For $x\le1/2$ the squared modulus is at least $1+|w|^2/16-x$. Use $\log(1-x)\ge-2x$ and concavity of the logarithm. For $x>1/2$,
+$$
+\log|1-t'w|=\log|w|+\log|t'-1/w|.
+$$
+The last logarithm has average bounded below by $-8$, by integrating the negative part of $\log|t'-\Re(1/w)|$ over the real line. Since $|w|>1/2$, this proves (44) after increasing the absolute constant. In particular possible real zeros cause only integrable singularities.
+
+Let $L$ be $N$ with its $k$ large rows set to zero. For $z=t'/a$ we have $\|zL\|_\infty\le1/2$ in maximum row-sum norm, and
+$$
+0<\det(I-zL)=\exp\left(-\sum_{j\ge1} z^j \operatorname{tr}(L^j)/j\right)\le1
+$$
+by nonnegativity. Use the exact factorization
+$$
+\det(I-zA)=\det(I-zL)\,
+\det\left(I-z(N-L)(I-zL)^{-1}-zcJ(I-zL)^{-1}\right).
+$$
+In the second determinant the last correction has identical rows. Expand by multilinearity in the rows. Either no row uses that correction or exactly one does, since terms using two vanish. Its row norm is at most $2zcn$ in $\ell^1$. The row norms of $I-z(N-L)(I-zL)^{-1}$ are at most $1+2zd_i$ on large rows and one elsewhere. Hadamard's inequality gives
+$$
+|\det(I-zA)|\le (1+2zcn^2)\prod_{d_i>a}(1+2zd_i).
+$$
+On averaging logarithms, the Perron factor absorbs the dependence on $c$. In detail, for $b=\lambda/a$, we have $\mathbb E\log|1-t'b|\ge\log(1+b)-C$ by the same two cases as in (44). As $nc\le\lambda$, we have $1+2zcn^2\le n(1+b)$. Subtract that Perron contribution and apply (44) to $w=\mu_j/a$. Since $\sum(\Re\mu_j)_+\le ph$, this proves (43), hence (42).
+
+### 15.2. A polynomial saving under the arithmetic condition
+
+Write $p$ for the number of nonzero non-Perron roots with multiplicity as before. First consider $p\ge\log n$. The last nonzero coefficient of $(1-u)\det(I-zA)$ is a nonzero evaluation of the integer affine expression
+$$
+(1-u)v_{p+1}+u w_{p+1}.
+$$
+It has absolute value at least $n^{-K}$ in the rational case. In the second case it is at least $C H_{p+1}^{1-s}$ by the hypothesis on $u$, since the absolute slope is at most $2H_{p+1}$. This also handles a constant expression by decreasing $C$. Using (5),
+$$
+H_{p+1}\le 2n(C'T)^{(p+1)/2},\qquad (1-u)\lambda\le n+\sqrt m.
+$$
+As $p\ge\log n$ and $T<n$, taking the $2/p$ power gives
+$$
+\left(\prod_{j=1}^{p}|\mu_j|\right)^{2/p}\ge c_1 T^{1-s}.
+$$
+By convexity of $x\mapsto\log(1+e^x/a^2)$ and $a,T\ge1$, the left side in (42) is at least $c_2 p/(a^2 T^{s-1})$.
+
+We first explain the small-rank issue that arises from the additive logarithm in (42). Arguing by contradiction to (41), take a sequence on which
+$$
+T^{(s+1)l}(\log n)^{l-1}=o(n). \tag{45}
+$$
+In particular $T=o(n^{1/4})$. We may suppose the count of nonzero roots satisfies $p\ge n^{1/8}$, as follows.
+
+For $p<n^{1/8}$ the trace estimate (2), $R\le m$ and $D<ph$ imply
+$$
+E=p^{-1}\sum|\mu_j|^2\le 8ph^2+2mh\le C p T^2/n .
+$$
+If $p\to\infty$, the same last-coefficient argument, keeping the factors involving $1/p$, gives $E\ge n^{-o(1)} T^{1-s}$ by arithmetic-geometric mean. This is impossible since $pT^{s+1}/n\le n^{1/8-1/2}$ eventually by (45).
+
+If $p$ is bounded along a subsequence, $m<pT$, $D<ph$ and $\sum|\mu_j|^2=O(mh)=o(1)$. Use $c(nD-m)\le DR$ from Section 1 in the exact first line of (32) to obtain $\operatorname{tr}N^2=o(1)$. So there are no reciprocal pairs. With the notation of Section 13.1, let $g\ge3$ be the shortest cycle length. We have $g\le p+1$ since the coefficient $-C_g-cW_{g-1}$ does not vanish. By the product formula and bounded $p$,
+$$
+\frac{C_g+cW_{g-1}}\lambda=M_g\le C(mh)^{(g-1)/2}.
+$$
+On the other hand $W_{g-1}\ge m$ by walk extension, and $nc/\lambda\to1$ since $D=o(1)$ and $\lambda\ge1$. If $g\ge4$ this gives $m/(2n)\le C(mh)^{3/2}$, impossible because $\sqrt m\, n h^{3/2}=O(T^2/\sqrt n)=o(1)$. If $g=3$ then $1/\lambda\le Cmh$, so $C_4/\lambda=O(m^3 h)=o(1)$ as $T^4/n\to0$. Also $W_3/n\le m^2/n=o(1)$. Thus the formula for the coefficient at four in Section 13.1 gives $M_4\ge1-o(1)$, whereas the product formula gives $M_4=o(1)$, including the case where the degree is below four. This proves the small-rank exclusion.
+
+Now use whichever degree list has fewer occupied intervals. Let $a_1<\cdots<a_t$ be the largest actual degrees in these intervals. At least $p$ entries in the list are positive, since $p+1\le\operatorname{rank} A\le\operatorname{rank} N+1$. Thus $a_1\le2m/p\le2T$. For $a=a_i$, $i<t$, the number $k$ is positive and satisfies $k\le 2m/a_{i+1}$. Combining (42) with the lower bound on its left gives
+$$
+1\le C\left(\frac{a_i T^s}n+\frac{a_i^2 T^s\log n}{a_{i+1}}\right). \tag{46}
+$$
+At $i=t$ use (2) directly, choosing the orientation so the maximum column sum is $a_t$. The geometric mean bound and arithmetic-geometric mean yield
+$$
+c_1 T^{1-s}\le 8ph^2+2h a_t .
+$$
+By (45), $p h^2 T^{s-1}\le T^{s+1}/n=o(1)$. Hence $a_t T^s\gg n$.
+
+But (46) starting from $a_1\le2T$ forces
+$$
+a_i T^s=O\left(T^{(s+1)2^{i-1}}(\log n)^{2^{i-1}-1}\right)\qquad(1\le i\le t).
+$$
+Indeed each such bound makes the first term of (46) negligible by (45), whence $a_{i+1} T^s\le C'(a_i T^s)^2\log n$. All these bounds are $o(n)$, contradicting the last interval. This proves (41).
+
+### 15.3. No arithmetic assumption
+
+To prove (40), suppose along a sequence that $4^t T=o(\log n)$. Put
+$$
+\gamma=2^{-t-6},\qquad R_*=n^\gamma,\qquad
+L=\lceil \gamma m/(10^6 T)\rceil .
+$$
+In particular $T=o(\gamma^2\log n)$, $\gamma\log n\gg\sqrt{\log n}$, $T=o(\log n)$. The exclusion of $n>e^{10m}$ in Section 3 applies since it uses only the sparse trace estimates, $h<T/n$ and $T=o(\log n)$. Thus $L\to\infty$ and $m=o(\gamma L\log n)$.
+
+We claim
+$$
+M_i\le n^{-\gamma i/2}\quad(L\le i\le p+1). \tag{47}
+$$
+For $m<\sqrt n$, (2) gives $S/m\le n^{-1/5}$ eventually. Use the factorial estimate from Section 3 and $m/L\le 10^6 T/\gamma=O(\log n)$ to get even $M_i\le n^{-i/6}$.
+
+For $m\ge\sqrt n$ we find a cut at which (42) has small right side relative to $m/a^2$. Use again the smaller list of occupied intervals with maxima $a_1,\ldots,a_t$. Starting at $a_1\le2T$ stop at the first $a=a_i$ such that $i=t$ or $a_{i+1}> a_i^2 n^{4\gamma}$. Repeated squaring before stopping gives
+$$
+\log_n a\le 2^{t-1}\log_n(2T)+4\gamma(2^{t-1}-1)<1/8
+$$
+eventually, since $2^t=o(\sqrt{\log n})$. Also $k\le2m/(a^2 n^{4\gamma})$, including $k=0$.
+
+Because $aR_*\ge1$, concavity of the logarithm gives
+$$
+\begin{aligned}
+\sum_{j=1}^p\log(1+R_*^2|\mu_j|^2)
+&\le C R_*^2\big(m n^{-4\gamma}\log(2n)+a^2\log(2n)+a ph\big)\\
+&=o(m/\log n).
+\end{aligned}
+$$
+Here $ph<T$ and $a\le n^{1/8}$. Grouping conjugate factors as in (9), the non-Perron product on $|z|=R_*$ is bounded in modulus by the exponential of this sum plus $2phR_*$ in the exponent. The normalized Perron factor is bounded by $1+R_*$. Thus the normalized determinant has modulus at most $\exp(o(m/\log n))$ there. Since $\gamma L\log n\gg m$, Cauchy's estimate proves (47).
+
+For clarity we give the final arithmetic and stability steps with the varying $\gamma$. By (5), $H_i\le n\exp(O(m))$ uniformly. By (6), (47), $m=o(\gamma L\log n)$ and $\gamma L\to\infty$, all pairs with indices from $L$ to $p+1$ have pairwise determinant zero. Comparing to the nonzero pair at index $p+1$ gives
+$$
+M_i\le H_i M_{p+1}\le n^{-\gamma p/3}
+\qquad (L\le i\le p+1).
+$$
+Consequently the coefficients $g_i$ in Section 5 satisfy $|g_i|\le n^{-\gamma p/4}$ for $i\ge L$ by backward substitution. Take $d=\lfloor \gamma p/100\rfloor$ and differentiate $G$ precisely $p-d$ times, making the result monic. We have $d\to\infty$ and $d>L$ since $p>m/T$. The terms of index $i\ge L$ have the binomial factors from Section 5 and total modulus at most $(d+1)n^{-\gamma p/4}$ on the unit disk.
+
+On a circle selected as in Section 5 with radius in $[D/(8p),D/(4p)]$, the truncated monic polynomial has modulus at least $(200 n^3)^{-d}$ since $D\ge1/(2n)$. This exceeds the discarded bound. Hence the full derivative has at most $L-1$ roots outside the circle. Its trace and Gauss–Lucas now yield
+$$
+\frac{dD}p\le\frac{dD}{4p}+(L-1)h
+\le\frac{dD}{4p}+\frac{\gamma D}{10^6},
+$$
+using $D/h>m/T$. This is impossible, completing the proof of (40).
+
+The determinant estimate tests all positive scales and depends on only one of the degree lists. In particular a violation of the logarithmic improvement requires many occupied scales in **both** lists.
