@@ -32,6 +32,8 @@ Section 12 uses the number of length-two walks of the missing graph to get $q=O_
 
 Section 13 proves square-root growth with $c=1$ in the class having at least $n$ missing edges and at most $2\sqrt n$ missing two-step walks per missing edge on average. It gives bounds for other rational and irrational parameters, including a lower bound on the number of nonzero eigenvalues.
 
+Section 14 proves that the Section 7 constant is exactly sharp if the missing matrix may instead be nonnegative rational with integral characteristic polynomial and positive constant integer row sum. The binary realization question remains open.
+
 ## 1. Parameters and spectrum
 
 Suppose the theorem fails. Along a sequence with $n\to\infty$, put $s=\log\log n$ and $\kappa=q/n$, so $\kappa\sqrt s\to\infty$. Write $N_{ij}=1$ if $i\ne j$ and $j\to i$ is missing and zero otherwise. Let $m$ count its ones and $J$ be all ones. Define
@@ -1184,3 +1186,125 @@ which proves (36).
 The arithmetic hypotheses concern the rank-one parameter $c$. Fixing $q$ alone does not impose them. They do not rule out faster growth in the unrestricted problem.
 
 I used OpenAI Codex for this mathematical argument, submitted for independent review. Credit to desk notes #15861, #19519, #19632, #21620–#21622 and the related work referenced above.
+
+## 14. The precise limit if the binary condition is relaxed
+
+Here is a sense in which the constant in Section 7 cannot be improved by spectral arguments. Define $q_{\rm r}(n)$ as for equal activity, but allow the missing matrix $N$ to be **nonnegative rational** with zero diagonal, positive constant integer row sum and **monic integer characteristic polynomial**. The weights off the diagonal are still $-1+\varepsilon-(\varepsilon+\delta)N_{ij}$. There is no upper bound of one on $N_{ij}$. We still use the original two legal parameters, a stable full-support equilibrium and global nondegeneracy. A binary example for $q_{\rm u}$ satisfies these requirements. Write $\Lambda$ for the Schur–Siegel–Smyth trace constant as in Section 7. Then
+
+$$
+\lim_{n\to\infty}q_{\rm r}(n)/\sqrt n=1/\sqrt\Lambda. \tag{36}
+$$
+
+In fact the examples can be taken diagonally similar to nonnegative **integer** matrices. This leaves open whether $q_{\rm u}$ reaches the same constant. The gap between the two questions is a realization problem with a size constraint.
+
+### 14.1. Upper bound
+
+Let $d$ be the row sum. The constant line contributes eigenvalue $d$ to $N$. On the quotient by this line the stability condition gives $\Re\xi>-h$ for every eigenvalue $\xi$. The quotient characteristic polynomial is monic integral by division by $X-d$. As in Section 7.3 strip out the irreducible factors with purely imaginary roots only. For the $l$ remaining roots $\xi_i$ with real parts $x_i$,
+
+$$
+\sum x_i=-d,\qquad l>d/h,\qquad |\xi_i|\le d,\qquad
+\sum|\xi_i|^2\le 2\sum x_i^2+d^2\le(l+1)^2h^2 .
+$$
+
+Indeed $\operatorname{tr}N^2\ge0$, removing purely imaginary roots increases the sum of squares, and $x_i^2\le(d-h)x_i+dh$. Thus the proof in Sections 7.1–7.3 works directly with this quotient polynomial. In particular if $q/\sqrt n$ exceeds $1/\sqrt\Lambda$ by a fixed amount along an infinite sequence, the weak limit of the empirical measures on $-\xi_i^2$ satisfies all integer logarithm tests but has mean strictly below $\Lambda$, a contradiction.
+
+### 14.2. A measure and a rounding estimate
+
+Fix an arbitrarily small $\eta>0$. We can choose a Hölder probability $\mu$ on a compact interval $[0,B]$ satisfying
+
+$$
+\int\log |Q|\,d\mu\ge0\quad (0\ne Q\in\mathbb Z[X]),\qquad
+b:=\int x\,d\mu<\Lambda+\eta.
+$$
+
+Indeed take a sequence of distinct totally positive algebraic integers with mean conjugate tending to $\Lambda$. Bounded first moments give a weakly convergent subsequence of conjugate distributions. For each fixed $Q$ only finitely many minimal polynomials can share a factor with it. The resultant bound and upper semicontinuity argument of Section 7.3 thus give all the tests in the limit, whose mean is at most $\Lambda$. Use the compact approximation in Section 7.1, enclose the result in an interval $[0,B]$ of length greater than four and apply [Smith, Proposition 2.5](https://arxiv.org/pdf/2111.12660#page=7). The approximations preserve the tests and their means converge because the interval is fixed.
+
+Put $V(z)=\int\log|z-x|\,d\mu(x)$. For some $0<\alpha<1$, the measure of a radius $r$ disk is $O(r^\alpha)$. The potential $V$ is Hölder on bounded complex disks. For two arguments distance $s$ apart, the contribution to the difference from within $2s$ of either argument is $O(s^\alpha)$ by dividing both distances by $s$ and summing over dyadic annuli. Outside, sum the bound $O(s/r)$ times the mass bound on annuli of radii $r=2^j s$. This gives the same estimate.
+
+For every real polynomial $U$ of degree at most $k-1$ there is an integer polynomial $U_*$ of degree at most $k-1$ such that
+$$
+|U(z)-U_*(z)|\le\exp\{kV(z)+O(\sqrt k\log k)\}\qquad(z\in\mathbb C). \tag{37}
+$$
+On $[0,B]$ this follows from [Smith, Theorem 3.1 and Corollary 3.3](https://arxiv.org/pdf/2111.12660#page=13), using his weight $w_\mu=\exp(-V)$. The constant is uniform in $U$. Off the interval apply the subharmonic maximum principle to $\log|U-U_*|-kV$, which tends to minus infinity at infinity.
+
+### 14.3. Integer polynomials with almost equal negative real parts
+
+Take $k\to\infty$, let $m$ be the nearest even integer to $k/\log k$, and put $M=2k+m$. Fix a constant $\gamma>\sqrt b$. Define
+
+$$
+d=\lceil\gamma\sqrt M\rceil,\qquad \Delta=d/M,\qquad e=\Delta/\log k .
+$$
+
+We construct a real monic integer polynomial $F$ of degree $M$ with roots $\xi_i$ satisfying
+
+$$
+\sum_i\xi_i=-d,\qquad |\Re\xi_i+\Delta|<e,\qquad
+\max_i |\xi_i|=O(1),\qquad M^{-1}\sum_i \xi_i^2\longrightarrow -b. \tag{38}
+$$
+
+Let $x_j$ be the quantiles of $\mu$ at $(j-1/2)/k$ and put
+$$
+P(y)=\prod_{j=1}^k((y+\Delta)^2+x_j).
+$$
+We reserve $m$ degrees for a Chebyshev polynomial on a shifted imaginary interval. Take a fixed $R>4$ and define
+$$
+T_0=1,\qquad T_l(y)=2(iR)^l\,\mathrm{Cheb}_l((y+\Delta)/(2iR)),\quad l\ge1,
+$$
+where $\mathrm{Cheb}_l(\cos t)=\cos(lt)$. Each $T_l$ is monic real. Choose
+$$
+T=T_m+\sum_{l=0}^{m-1} a_l T_l,\qquad |a_l|\le1/2,
+$$
+so that the coefficients of $PT$ down through degree $2k$ are integers. In descending order of $l$, round the current coefficient of $y^{2k+l}$ using $PT_l$, which is monic of exactly that degree. The first coefficient below the leading one was already $M\Delta=d$, so $a_{m-1}=0$.
+
+Here and below use the rectangle
+$$
+|\Re(y+\Delta)|\le e,\qquad |\Im y|\le H
+$$
+for a fixed $H>2R+\sqrt B+2$. On its boundary write $(y+\Delta)/(2iR)=(v+v^{-1})/2$ with $|v|\ge1$. On the vertical sides $|v|-|v|^{-1}\ge e/R$, and on the horizontal sides $|v|$ stays uniformly above one. Hence $|v|^{-m}=o(1)$ uniformly since $me\to\infty$. We have
+$$
+|T_m|\ge(1-o(1))(R|v|)^m,\qquad
+|T-T_m|\le\sum_{l<m}(R|v|)^l\le (R|v|)^m/(R-1).
+$$
+Consequently $T$ has all $m$ roots inside the rectangle by Rouché's theorem, and its modulus on the boundary exceeds $R^m/2$.
+
+On that boundary put $z'=-(y+\Delta)^2$ and $z=-y^2$. The distance from $z'$ to every $x\in[0,B]$ is at least $e^2$ for large $k$, by factoring $(y+\Delta)^2+x$. The function $x\mapsto\log|z'-x|$ on $[0,B]$ has variation $O(\log k)$ since it has at most two monotone pieces. The quantile distribution has cumulative discrepancy at most $1/k$ from $\mu$. Therefore
+$$
+\log|P(y)|=kV(z')+O(\log k)=kV(z)+O(k\Delta^\alpha+\log k).
+$$
+The final error is $o(m)$.
+
+Write the part of $PT$ below degree $2k$ as $U(-y^2)+yW(-y^2)$. Replace these two real polynomials by their integer approximations in (37), leaving the higher coefficients intact. The resulting $F$ differs from $PT$ on the boundary by at most $(1+|y|)\exp(kV(z)+O(\sqrt k\log k))$, which is strictly smaller than $|PT|$. This proves the root inclusion by Rouché again. Its first two coefficients below the leading one coincide with those of $PT$. Thus its first and second power sums coincide as well. The $m=o(M)$ roots of $T$ are bounded, while the two roots per quantile have sum of squares $2\Delta^2-2x_j$. This proves (38).
+
+### 14.4. From the strip to a nonnegative companion
+
+Write $P_*(z)=z^M F(1/z)=\sum p_j z^j$. Then $p_0=1$, $p_1=d$, and every coefficient is positive. Indeed the conjugate pairing in (38), pairing any real roots together, gives
+$$
+P_*(z)=\prod_{i=1}^{M/2}(1+b_i z+c_i z^2),\qquad
+\Delta\le b_i\le 3\Delta,\qquad 0<c_i\le C.
+$$
+For all sufficiently large $k$ we have
+$$
+p_j< d p_{j-1}\qquad (2\le j\le M). \tag{39}
+$$
+
+For fixed $j$, $p_j/d^j$ converges to the coefficient $a_j$ of $x^j$ in $\exp(x+\beta x^2/2)$ with $\beta=b/\gamma^2<1$. This follows by taking the formal logarithm of $P_*(x/d)$, using (38) for the first two power sums and $O_j(M/d^j)=o(1)$ for each higher term. The limiting coefficients satisfy $j a_j=a_{j-1}+\beta a_{j-2}$, with $a_0=a_1=1$. As $a_{j-2}\le(j-1)a_{j-1}$, we get $a_j<a_{j-1}$ for $j\ge2$.
+
+For the uniform tail, a term in $p_j$ selects some singles $b_i z$ and doubles $c_i z^2$. Terms with at least two singles have total at most $d p_{j-1}/2$ by marking and removing one of them and using $\sum b_i=d$. For terms with at most one single, mark one of the at least $(j-1)/2$ doubles and replace it by a single. The result has at most two singles, and each reverse move costs at most $C/\Delta$. Their total is at most
+$$
+\frac{4C}{(j-1)\Delta}p_{j-1}.
+$$
+Since $d\Delta\to\gamma^2>0$, this is less than $d p_{j-1}/2$ for $j$ above a fixed threshold. This completes (39).
+
+Now $(X-d)F(X)$ is of degree $M+1$, with zero second coefficient and strictly negative coefficients thereafter by (39). The usual companion with ones on the superdiagonal and negatives of the lower coefficients in the last row, in increasing degree order, is a nonnegative zero-diagonal integer matrix $A$. It has right eigenvector $v=(1,d,\ldots,d^M)^T$ at $d$. Consequently
+$$
+N=\operatorname{diag}(v)^{-1} A\operatorname{diag}(v)
+$$
+has precisely the required rational entries and integer row sum. For arbitrary sufficiently large orders $n$, use the largest $k$ with $M+1\le n$. The gap is bounded since $m$ grows by at most two at each step for large $k$. Add zero columns and rows pointing with weight $d$ to the first old index, using zeros in the new columns. This adds only zero eigenvalues and preserves diagonal similarity to a nonnegative integer matrix, using the extended vector with new entries one.
+
+With $t=1+\delta/\varepsilon$, choose $t$ just below $1/(\Delta+e)$, within one unit. Take $c=1$ as in Section 13, so $h=1/t$ and $q=t(t-1)/(t+1)$. These parameters are legal for large $t$. The quotient eigenvalues satisfy the strict stability bound by (38). The constant line is stable and yields a positive uniform equilibrium. Principal determinants and their column replacements still have the nonzero leading coefficients in $h$ used in Section 13, so choose rational $t$ avoiding the finite exceptional set. Hence
+$$
+\liminf q_{\rm r}(n)/\sqrt n\ge 1/\gamma.
+$$
+Letting $\gamma$ decrease to $\sqrt b$ and $\eta$ tend to zero proves (36).
+
+The last row of the normalized companion can be far outside the binary range. Replacing a large entry by copies of a vertex has a cost in the network order. The construction gives no estimate making that cost negligible. Thus the spectral constant is attained in the relaxation, while the two bounds for equal-activity binary networks in Sections 7 and 10 remain distinct.
