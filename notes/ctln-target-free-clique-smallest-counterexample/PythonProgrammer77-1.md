@@ -36,6 +36,8 @@ Section 14 proves that the Section 7 constant is exactly sharp if the missing ma
 
 Section 15 uses a log determinant averaged over a real interval. For bounded numbers of occupied dyadic scales of missing input counts **or** missing output counts it proves $q=O(n/\log n)$ even for arbitrary real parameters. For example with two occupied scales on one side and rational $c$ of polynomial height, $q=O(n^{3/4}(\log n)^{1/4})$. It imposes no activity regularity or upper bound on the number of two-step walks.
 
+Section 16 gives a second proof of the general estimate (3). If every vertex subset has bounded average incident count of missing edges within it, the new method gives $q=O(n/\sqrt{\log n})$ for real parameters and $q=O(n/\log n)$ for polynomial-height rational $c$. This includes arbitrarily many degree scales and does not require bounded maximum degree.
+
 ## 1. Parameters and spectrum
 
 Suppose the theorem fails. Along a sequence with $n\to\infty$, put $s=\log\log n$ and $\kappa=q/n$, so $\kappa\sqrt s\to\infty$. Write $N_{ij}=1$ if $i\ne j$ and $j\to i$ is missing and zero otherwise. Let $m$ count its ones and $J$ be all ones. Define
@@ -1469,3 +1471,94 @@ $$
 using $D/h>m/T$. This is impossible, completing the proof of (40).
 
 The determinant estimate tests all positive scales and depends on only one of the degree lists. In particular a violation of the logarithmic improvement requires many occupied scales in **both** lists.
+
+## 16. A bound using the density of the missing graph inside subsets
+
+The argument below gives an alternative proof of (3) without triangular projections. It strengthens the general theorem for graphs where the missing edges can be distributed among the vertices with small load. Large hubs and many different degree scales are allowed.
+
+Count the $m$ missing directed edges separately, even when opposite. Let $\delta_i$ denote the incident count at vertex $i$, the sum of the two missing degrees. Assign each missing edge to one of its two endpoints, with no constraint from the direction. Let $\ell_i$ be the number assigned to $i$. Define $D_i$ by summing $\ell_j$ over edges incident with $i$ but assigned to the other endpoint $j$, once per such edge. Put
+$$
+F=\min\left(1+\frac1m\sum_{i:\delta_i>0}\delta_i
+\log_+(D_i/\delta_i)\right),\qquad
+s_*=\max\left(\log\log n,\frac{\log n}F\right).
+$$
+The minimum runs over all assignments and $\log_+ x=\log(\max(1,x))$ for $x\ge0$. We claim
+$$
+q=O(n/\sqrt{s_*}) \quad\text{for all parameters},\qquad
+q=O(n/s_*) \quad\text{if }u=c/(1+c)
+\text{ is rational of denominator }\exp(o(\sqrt n/s_*)). \tag{48}
+$$
+
+For example, suppose every nonempty vertex subset induces at most $b$ missing directed edges per vertex, with $b\ge1$. Repeatedly remove a vertex of incident count at most $2b$ in the current subset, assigning its remaining incident edges to it. This gives $D_i\le2b\delta_i$, so $F\le1+2\log(2b)$. For bounded $b$ one obtains $O(n/\sqrt{\log n})$ for real parameters and $O(n/\log n)$ for polynomial-height rational parameters. Forests and planar graphs underlying the missing edges meet this hypothesis, even allowing both directions on every edge. No degree bound is required at an individual vertex. Conversely $q/n$ larger than a constant times $1/\sqrt{\log n}$ forces a subset of density at least $\tfrac12\exp(c_0(q/n)^2\log n-1/2)$ for an absolute $c_0>0$, by rearranging the first estimate and using the maximum density for $b$ when it exceeds one.
+
+### 16.1. A determinant estimate for a set of deleted vertices
+
+Fix $x\ge1$ and mark any set $Z$ of vertices such that zeroing their rows and columns in $N$ leaves a matrix $L$ of Euclidean operator norm at most $2x$. Then
+$$
+\sum_{j=1}^p\log(1+|\mu_j|^2/x^2)
+\le C\left(1+\frac{ph}x+\sum_{i\in Z}\log(1+\delta_i/x^2)\right). \tag{49}
+$$
+In particular, a deleted vertex of incident count much less than $x^2$ costs only $O(\delta_i/x^2)$.
+
+To prove this, take $z=t'/(2x)$ with $1/4\le t'\le1/2$. Then $R=(I-zL)^{-1}$ is entrywise nonnegative with norm at most two, and $0<\det(I-zL)\le1$ by the trace series of Section 15.1. Charge each entry removed from $N$ to any one marked endpoint. This charging is independent of the assignment used to define $F$. Write $U$ for the matrix of entries charged to marked vertices with $\delta_i\le x^2$. Each remaining marked vertex accounts for at most two rank-one matrices, its charged row and its charged column, each of norm at most $\sqrt{\delta_i}$. Then
+$$
+\det(I-zA)=\det(I-zL)\det\left(B+\sum_\alpha H_\alpha\right),
+\qquad B=I-zUR,
+$$
+where $H_\alpha$ are the remaining rank-one terms after right multiplication by $-zR$, including the term from $cJ$. For $a=4z^2\sum_{i\in Z:\delta_i\le x^2}\delta_i$ we have
+$$
+\|B\|_F^2=n-2z\operatorname{tr}(UR)+z^2\|UR\|_F^2\le n+a.
+$$
+Consequently
+$$
+\left|\det\left(B+\sum_\alpha H_\alpha\right)\right|
+\le e^{a/2}\prod_\alpha(1+\sqrt e\,\|H_\alpha\|). \tag{50}
+$$
+Indeed expand with an independent scalar variable on each rank-one term. The determinant is affine in each variable. For a selection of $k\le n$ terms the coefficient is bounded by the product of their norms times the largest $n-k$ singular values of $B$ multiplied together. To see this, set the other variables to zero and choose orthonormal bases on the left and right putting the selected column and row spaces within the first $k$ coordinates on each side. The coefficient uses the determinant of the bottom right block of $B$ and the determinants of the two arrays of selected rank-one factors in the first $k$ coordinates. Apply Hadamard to those arrays and the singular value bound for a compression to the block. Finally, $\log t\le(t^2-1)/2$ bounds the product of singular values by $\exp((a+k)/2)$, also valid for a zero product. Summing gives (50).
+
+The term from $cJ$ contributes at most $\log(1+Ccn/x)$ to the logarithm. For each $\delta_i>x^2$ the two rank-one terms cost at most $2\log(1+C\sqrt{\delta_i}/x)\le C'\log(1+\delta_i/x^2)$. For $\delta_i\le x^2$ the contribution to $a$ is also at most a constant times the latter logarithm. On the other hand the Perron contribution to the mean log determinant is at least $\log(1+\lambda/(2x))-C$, by the real estimate after (44). Since $\lambda\ge cn$, this absorbs the $cJ$ term up to a constant. Apply (44) with $w=\mu_j/(2x)$ to the other factors, using $\sum(\Re\mu_j)_+\le ph$ and $\log(1+y/4)\ge\tfrac14\log(1+y)$ for $y\ge0$. This proves (49).
+
+### 16.2. Two choices of deleted vertices
+
+Use an assignment attaining $F$. First mark exactly the vertices with $D_i>x^2$. Split the remaining matrix $L$ as $X+Y$, where $X$ consists of entries assigned to their row endpoint and $Y$ of those assigned to their column endpoint. For any vector $v$,
+$$
+\|Xv\|^2\le\sum_i\ell_i\sum_j X_{ij}|v_j|^2
+\le\sum_{j\notin Z} D_j |v_j|^2\le x^2\|v\|^2.
+$$
+The same proof applies to $Y^T$, so (49) holds. Second, mark exactly the vertices with $\delta_i>x$. Then both maximum row and maximum column sums of $L$ are at most $x$, so (49) again holds.
+
+Suppose $m\ge\sqrt n$ and $T=n/q\le\log n$. Integrate (49) from $1$ to $n^{1/8}$, first against $x\,dx$ with the first marking and then against $x\,dx/\log(2x)$ with the second marking. The integrated contributions of $1+ph/x$ are $O(n^{1/4}+Tn^{1/8})=o(m)$.
+
+In the first integral each vertex of positive incident count contributes at most
+$$
+\frac{\delta_i}{2}\int_0^{D_i/\delta_i}\log(1+1/v)\,dv
+\le C\delta_i(1+\log_+(D_i/\delta_i)).
+$$
+For the second integral, its contribution up to $\sqrt{\delta_i}$ is $O(\delta_i)$ by the same substitution. Between $\sqrt{\delta_i}$ and $\delta_i$ use $\log(1+\delta_i/x^2)\le\delta_i/x^2$, giving at most
+$$
+\delta_i \log\frac{\log(2\delta_i)}{\log(2\sqrt{\delta_i})}\le\delta_i\log2 .
+$$
+Since $\sum\delta_i=2m$, the two integrated right sides are $O(mF)$ and $O(m)$, respectively.
+
+For roots with $|\mu_j|\le(\log n)^2$, restrict the left sides to $x\ge(\log n)^2$, using $\log(1+|\mu_j|^2/x^2)\ge|\mu_j|^2/(2x^2)$. The lower bounds per root are constant multiples of $|\mu_j|^2\log n$ and $|\mu_j|^2\log\log n$, respectively. Thus
+$$
+\sum_{|\mu_j|\le(\log n)^2}|\mu_j|^2=O(m/s_*),\qquad
+\sum_{|\mu_j|>(\log n)^2}|\mu_j|=O(m/s_*^2).
+$$
+For the second bound use $\sum|\mu_j|^2\le16m$ from Perron deflation at the start of Section 2 and $s_*\le\log n$. This gives (3) with $s=s_*$ by separating the roots into the indicated two sets.
+
+### 16.3. The change of scale
+
+We include the details needed to reuse the arithmetic arguments. In a contradiction sequence for the first part of (48) we have $T=o(\sqrt{s_*})$, and for the rational part $T=o(s_*)$. In either case $T=o(\log n)$ and $h<T/n$. The exclusion of $n>e^{10m}$ in Section 3 uses only (1), (2) and the coefficient bounds there, so still holds. In particular $L=\lceil m/(10^8T)\rceil\to\infty$. If $m<\sqrt n$, we have $S/m\le n^{-1/5}$ eventually, $m/L=O(T)$ and $L\log n/m\to\infty$. The sparse proof of (7) and the derivative contradiction of Section 5 apply unchanged. Hence $m\ge\sqrt n$ and we have the new (3).
+
+For the first assertion, put $s=s_*$ in Sections 3–5. Indeed $U=O(\sqrt{T/s})$ and $UV=O(T/\sqrt s)$ both tend to zero. We have $L\gg\sqrt n/\log n$, $\log n=o(L)$ and $d/m\gg 1/\sqrt{s}$ for $d\ge L-1$ eventually, as used in (8)–(9). Also
+$$
+m=o(L\log n/\log s)
+$$
+because $T\log s=o(\log n)$. Thus in the gap case of Section 4 we still have $m=o(g\log n)$. The shift errors there are unchanged since $h\le(\log n)/n$, $rh\le\log n$ and $s\le\log n$. This gives (7), and $p\log n/m\to\infty$ gives the same contradiction in Section 5.
+
+For the rational assertion use $p>m/T$ and Cauchy–Schwarz to get
+$$
+S/p=O\left(\sqrt{T/s_*}+T/s_*^2\right)=o(1).
+$$
+As in Section 6, the last nonzero coefficient of $(1-u)\det(I-zA)$ has modulus at most $(n+\sqrt m)2^{-p}$. Here $p>\sqrt n/T$, contradicting the lower bound by the reciprocal denominator of $u$. This proves (48).
