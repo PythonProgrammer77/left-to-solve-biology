@@ -17,14 +17,14 @@ This holds without any arithmetic condition on the parameters, global nondegener
 
 Sections 6–7 give additional bounds. Rational rank-one parameters of polynomial height allow $O(n/\log\log n)$. For equal activity, the Schur–Siegel–Smyth trace constant improves the upper coefficient of $\sqrt n$ in desk note 19519. An extension covers some unequal-activity networks and bounds the widths of exceptional parameter intervals.
 
-**Lower bound.** Sections 8 and 9 build on the binary realization of [PR 1259](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1259). The periodic extension in Section 9 gives
+**Lower bound.** Sections 8–10 build on the binary realization of [PR 1259](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1259). The construction with pendant edges in Section 10 gives
 
 $$
 \liminf_{n\to\infty} \frac{q^*(n)}{\sqrt n}\ge
-\liminf_{n\to\infty} \frac{q_{\rm u}(n)}{\sqrt n}\ge \frac12,
+\liminf_{n\to\infty} \frac{q_{\rm u}(n)}{\sqrt n}\ge 1/\sqrt2,
 $$
 
-where $q_{\rm u}$ imposes equal activity. The construction uses an integer polynomial chosen by approximating a logarithm. With a fixed-point-free automorphism as well, the lower coefficient is at least $1/\sqrt8$.
+where $q_{\rm u}$ imposes equal activity. The construction uses an integer polynomial chosen by approximating a logarithm. With a fixed-point-free automorphism as well, the lower coefficient is at least $1/2$.
 
 ## 1. Parameters and spectrum
 
@@ -701,5 +701,206 @@ $$
 The row sum is $d$ and the determinant is $(1-dz)P^L$. Possible missing leading terms of $P$ merely give more zero eigenvalues.
 
 As in Section 8.5 take the largest $k\equiv-1\pmod p$ below $a\sqrt{n/C_p}-n^{1/4}$ and fill the remaining vertices there described. In the automorphism variant replace $C_p$ by $2C_p$ and use two copies. By (18) we can again take $t=1+\delta/\varepsilon$ just below $k/[a(1+2\eta)]$, with rational legal nondegenerate parameters as before. The limiting lower coefficients obtained this way are at least $1/[(1+2\eta)\sqrt{C_p}]$ and $1/[(1+2\eta)\sqrt{2C_p}]$. Letting $\eta$ decrease to zero and the fixed even period grow proves the bounds of Section 9. This conclusion concerns asymptotic growth. It does not provide small examples at the limiting coefficients.
+
+## 10. Adding a leaf at each path vertex
+
+I obtain the further improvements
+$$
+\liminf_{n\to\infty}q^*(n)/\sqrt n
+\ \ge\ \liminf_{n\to\infty}q_{\rm u}(n)/\sqrt n
+\ \ge\ 1/\sqrt2,\qquad
+\liminf_{n\to\infty}q_{\rm a}(n)/\sqrt n\ \ge\ 1/2. \tag{21}
+$$
+Together with Section 7 this gives $0.70710<\liminf q_{\rm u}(n)/\sqrt n\le\limsup q_{\rm u}(n)/\sqrt n<0.745$. The general upper bound still has a different order of growth.
+
+The path in Section 9 produced about one root and required about two binary vertices per recurrence step per copy. A pendant edge at **every** path vertex now gives exactly two roots per step. The change introduces two ends for the analytic approximation, at zero and infinity. I give an integer construction at both ends simultaneously. A second issue is that an old target now occurs at two consecutive times in the growing lists. Alternating between two groups of bins avoids paying for another clone at every step.
+
+### 10.1. The new recurrence
+
+Retain the even period $p\ge4$, weights $b_i$, polynomials $R_j,D_j,Q$, constants $r,\beta,r_1$ and parameter $\eta$ of Section 9. Put
+$$
+s=w+1/w,\qquad Q(s)=t^{-1}+2t,\qquad t'=1/(2t).
+$$
+When $|t|=r$, all $2p$ solutions for $w$ are simple, nonzero and imaginary. Indeed for imaginary $s$ each of the two solutions of $w+1/w=s$ is imaginary and the derivative $1-1/w^2$ does not vanish there. The uniform separation and derivative bounds follow by compactness and Section 9.1.
+
+Define
+$$
+C_j(z)=(1+z^2)^j D_j\big(z/(1+z^2)\big)
+      =z^{2j} w^j R_j(s),\qquad w=1/z .
+$$
+Then $C_0=1$, $C_1=1+z^2$ and
+$$
+C_j=(1+z^2)C_{j-1}+b_{j-1}z^2 C_{j-2}. \tag{22}
+$$
+In particular the polynomial in $X=z^2$ counts matchings of the path with its original weights and one new pendant edge of weight one at every vertex. One can first choose the path edges and then choose pendant edges independently at the uncovered vertices. This polynomial has degree $j$ and is reciprocal, as is also immediate from the defining formula.
+
+### 10.2. Two expansions with integer coefficients
+
+On the curve use
+$$
+g_0(t,s)=\frac{tQ'(s)}{p(1-2\beta t^2)},\qquad
+g(t,w)=\frac1{2w}+\frac{1-w^{-2}}2 g_0(t,s).
+$$
+At the two ends over $t=0$, the small root $t$ is asymptotic to $w^{-p}$ at infinity and $w^p$ at zero. From $Q(s)=s^p+(p+1)s^{p-2}+\cdots$ we obtain
+$$
+\begin{array}{ll}
+t=w^{-p}(1-(2p+1)w^{-2}+O(w^{-4})), &
+g=w^{-1}-(2+1/p)w^{-3}+O(w^{-5})\quad (w\to\infty),\\
+t=w^p(1+O(w^2)), &
+g=(2+1/p)w+O(w^3)\quad(w\to0).
+\end{array} \tag{23}
+$$
+In particular the apparent pole at zero cancels. The correction $1/(2w)$ does not change the difference of the two logarithms at opposite values of the argument of $t$ on the spectral circle.
+
+For arbitrarily large even integers $a$ divisible by $p$, we construct a finite Laurent polynomial
+$$
+F(t,w)=1+\sum_{h=1}^H\sum_{d=1-p}^{p} f_{hd}t^h w^d,\qquad
+f_{hd}\in\mathbb Z,\qquad f_{1,p}=0,
+$$
+with $f_{1,p-1}=a$, $f_{1,1-p}=a(2+1/p)$. It is nonzero over $0<|t|\le r_1$ and has a logarithm there satisfying $\log F=ag+O(1)$ uniformly, independently of $a$. The error vanishes through the linear term at both ends in (23).
+
+Here is the simultaneous rounding argument. For each positive order $l$ not divisible by $p$ write $l=ph-d$, $1\le d<p$. The monomials $t^h w^d,t^h w^{-d}$ have leading term one times the parameter to power $l$ at infinity and zero respectively, using local parameters $1/w,w$. Each has strictly higher order at the other end. For $l=ph$ use the pair $t^h,t^{h+1}w^p$. Their leading coefficient pairs, ordered infinity then zero, are $(1,1)$ and $(1,0)$.
+
+In increasing order $l$, add real multiples of each pair to $ag$, so the exponential matches an integer combination of the same basis through that order, including the constant 1. The corrections have absolute value at most $1/2$ in each basis coordinate. Indeed express the two residual Taylor coefficients in the indicated pair of leading vectors and round each coordinate. Exponentiation changes these coefficients by exactly the corrections in that basis because the exponential has constant one at both ends. At order one both corrections are zero by (23). These logarithmic corrections converge uniformly and stay bounded even on a slightly larger closed disk in $t$ than $|t|\le r_1$. Take its radius smaller than $\min(1,r/\sqrt\beta)$. The degrees $d$ are bounded, $|w|+|w|^{-1}=O(|t|^{-1/p})$ at zero in the $t$-plane, and the term $tw^p$ is excluded.
+
+To check convergence of the integer expansion, for $t\ne0$ reduce the corrected exponential in the basis $w^{1-p},\ldots,w^p$ modulo
+$$
+w^p(Q(w+1/w)-1/t-2t).
+$$
+The modulus is monic of degree $2p$ with constant one. The coefficients of this reduction are holomorphic for nonzero $t$ in the larger disk, even across coalescing roots, by applying the exponential to the matrix of multiplication by $w$ and its inverse in this quotient. At $t=0$ they have removable singularities. To see this put $\tau=t^{1/p}$ locally and use the normalized basis $\tau^{|d|} w^d$ to interpolate on the $2p$ roots for small nonzero $t$. On the large roots $\tau w$ tends to the distinct $p$th roots of unity, and on the small roots $\tau/w$ does the same. The limiting interpolation matrix is invertible. A vanishing linear combination first has its coefficients for $1,w^{-1},\ldots,w^{1-p}$ zero by testing the small roots, and then those for $w,\ldots,w^p$ zero by testing the large roots. Therefore the normalized coefficients are bounded and converge to the coordinates of 1. In the unnormalized basis all coefficients are bounded, with that of $w^p$ even $o(|t|)$. This proves removability and excludes $tw^p$. By triangular uniqueness the Taylor coefficients are exactly the rounded integers.
+
+Truncate at sufficiently large $H$ so the relative error of the exponential is less than $1/2$ uniformly, as in Section 9.2. The high powers of $t$ still converge uniformly after multiplication by the finite range of powers of $w$. Keeping at least the first two powers of $t$ preserves the linear terms. Adding the logarithm of the relative perturbation gives the claimed logarithm.
+
+For real $w>0$ use the smaller positive $t$. Let $E,O$ be the even and odd parts of $F(t,w)$ in $w$. Then (16) and (17) hold again. In fact by Section 9.2 we have $0<s g_0<1$, and
+$$
+w g=\tfrac12+\tfrac12(w-1/w)g_0\ \in (0,1).
+$$
+At zero and infinity (23) gives the strict leading margins. The odd part of the logarithm differs from $ag$ by $O(w^3)$ at zero and $O(w^{-3})$ at infinity, uniformly by Cauchy estimates and the matched linear terms. Both real values of $F$ are positive by continuation. Thus for sufficiently large $a$, the odd part of the logarithm is positive and its product with $w$ is below $a$. Taking the hyperbolic tangent as in Section 9.2 proves the claims with strict endpoint margins.
+
+### 10.3. The improved strip
+
+Put
+$$
+P_j(z)=C_j(z)+\sum_{h,d} f_{hd} z^{ph-d} C_{j-ph}(z),\qquad
+H_j(w)=w^{2j}P_j(1/w),\qquad j\ge pH.
+$$
+These are ordinary integral polynomials. Every correction shifts by at least one and has degree at most $2j-1$, since $-ph<d<ph$ for nonzero terms. The $P_j$ satisfy (22) from $pH+2$ onward. For $k=pN-1$ we claim
+$$
+\limsup_{N\to\infty}\frac{2k}{a}\max_{H_k(w)=0}|\Re w|\le1+\eta . \tag{24}
+$$
+Indeed for a root off the imaginary axis choose $|t|<r$. Substituting (15) with $s$ in place of its argument, and removing the common $w^k$ and path factor, gives
+$$
+t^{-N}F(t,w)=(t')^{-N}F(t',w).
+$$
+The common path factor has only imaginary roots in $s$ and hence only imaginary preimages. As $t\to0$ the right-hand Laurent polynomial factor has at most polynomial growth in $1/|t|$, while the left-hand factor is bounded away from zero. Consequently $\rho=\log(r/|t|)=O(1/N)$. Passing to any convergent subsequence as in Section 9.3 with $t_0=r e^{i\theta}$, limiting root $w_0$ and $s_0=w_0+1/w_0$, gives
+$$
+2N\rho\to\log|F(\overline{t_0},w_0)|-\log|F(t_0,w_0)|,\qquad
+\frac{|\Re w|}{\rho}\to
+\frac{2\sqrt2 |\sin\theta|}{|Q'(s_0)(1-w_0^{-2})|}.
+$$
+The second formula uses the radial derivative with the same argument of $t$ as the moving point, so also holds at band endpoints. In the difference of the two values of $ag$, the $1/(2w_0)$ terms cancel. The factor $(1-w_0^{-2})/2$ multiplies the logarithmic difference of Section 9.3. The derivative cancels its first factor, while the extra 2 in (24) cancels its denominator. Explicitly the limiting bound is
+$$
+\frac{2(1+\beta)\sin^2\theta}{(1-\beta)^2+4\beta\sin^2\theta}+O(1/a)\le1+\eta
+$$
+by choosing $a$ sufficiently large, uniformly as before. This proves (24).
+
+### 10.4. Coefficients
+
+For all sufficiently large $j$, $P_j$ has positive coefficients through degree $2j$ and satisfies
+$$
+O_l=[z^{2l+1}]P_j\le a E_l,\qquad E_l=[z^{2l}]P_j. \tag{25}
+$$
+
+Here are details of the changes needed in the proof of Section 9.4. Write $c_{jl}=[z^{2l}]C_j$. The polynomial $C_j(\sqrt X)$ is a product of $j$ factors $1+\lambda X$ with $\lambda$ positive and uniformly bounded above and away from zero. Indeed its reversed polynomial in $w$ has roots given by $w+1/w$ equal to the imaginary roots of $R_j$. These $w$ are imaginary and their moduli have uniform bounds in both directions, since the path spectrum is bounded. Equivalently the symmetric matrix of the path with its leaves has block form
+$$
+\begin{pmatrix}A_j&I\\I&0\end{pmatrix}
+$$
+where $A_j$ is the weighted symmetric path of Section 9.1. Its nonzero real eigenvalues $x$ correspond to $x-1/x$ in the spectrum of $A_j$, and there are no zero eigenvalues. The $\lambda$ are squares of the positive eigenvalues. Removing a fixed number of path vertices with their leaves gives the interlacing comparison used in Section 9.4.
+
+Thus for $l/j$ bounded away from zero and one, (20) holds with $n_j=j$, using $C$ here and $t$ determined by $Q(w+1/w)$ at $w=1/\sqrt X$. The positive dominant transfer eigenvalue for $C_j$ over one period is $w^{-p}/t$, by its formula in terms of $R_j$. This gives precisely the same factor $X^e w^{ph} t^h$ as in (20). The local limit proof there applies because the factor bounds and interlacing have just been verified. Consequently $E_l/c_{jl},O_l/c_{jl}$ tend along these subsequences to $E,wO$. The respective shifts $e$ are $(ph-d)/2$ and $(ph-d-1)/2$. Section 10.2 proves the desired strict inequalities in this range.
+
+When $l=o(j)$ we still have $c_{j-ph,l}/c_{jl}\to1$ and $c_{j-ph,l-e}/c_{jl}\to0$ for fixed $e>0$ by the extension estimate in Section 9.4. Deleting $ph$ end vertices with their leaves removes only a bounded number of edges. The ratios $E_l/c_{jl},O_l/c_{jl}$ tend to $1,a$, and equality in (25) holds at zero. For $l\ge1$ and $l=o(j)$ we have
+$$
+\frac{aE_l-O_l}{c_{j,l-1}}\ \longrightarrow\
+a(2p+1)+a f_{1,p-2}-f_{1,p-3}
+=\lim_{w\to\infty}w^2(aE-wO)>0 .
+$$
+The deleted edges for $p$ vertices have total weight $2p+1$ since there are now $p$ pendant edges as well as the $p$ path edges. For each deleted edge, matchings containing it contribute its weight times $(1+o(1))c_{j,l-1}$, by comparison with the graph shortened by another period. Double counts contribute $O(c_{j,l-2})=o(c_{j,l-1})$, taking negative indices as zero. This gives the first term, shifts one give the two other terms and larger shifts vanish. The equality uses (23).
+
+For $j-l=o(j)$ use reciprocity of $C_j$. The reversed polynomial $z^{2j}P_j(1/z)$ has expansion in the same $C_{j-ph}$ with shifts $ph+d$ in place of $ph-d$. All are positive for the correction terms. Only $h=1,d=1-p$ gives shift one. Thus $E_l/c_{jl}\to1$, and for $l<j$,
+$$
+O_l/c_{j,l+1}\to f_{1,1-p}=a(2+1/p)>0 .
+$$
+Here $c_{j,l+1}/c_{jl}\to0$ by reciprocity and the low-end extension estimate. At $l=j$ the odd coefficient is zero and the leading coefficient is one. This proves (25) and the positivity assertion by subsequence compactness.
+
+### 10.5. Realization with two groups of bins
+
+Use the procedure of Section 8.4 with $P=P_k$, $k=pN-1$. Take fixed $J\ge pH+2$ sufficiently large for (25) and positivity at $J-1,J$. At each round $i$ use $G_l$ of polynomial $P^i P_l$. The new recurrence gives
+$$
+P_j=P_J+z^2\sum_{r'=J+1}^{j}(P_{r'-1}+b_{r'-1}P_{r'-2}).
+$$
+In particular $[z^2]P_k=(2+1/p)k+O(1)$. Let
+$$
+L=2\left\lceil\frac{(2+2/p)k+C}{a^2}\right\rceil,\qquad d=aL,\qquad M=d/2,
+$$
+where the fixed $C$ is sufficiently large as specified below.
+
+Start with the same finite descriptions for $P_{J-1},P_J$ as in Section 8.4. In the growing list use the $a$ bins in two groups of $a/2$ bins each. Put the fixed starting targets for $P_J$ in the first group. At step $r'$ append the entire batch consisting of one $G_{r'-1}$ and $b_{r'-1}$ copies of $G_{r'-2}$ to the group determined by the parity of $r'$. Within each group fill bins from left to right exactly as before, splitting a batch if it crosses a capacity boundary. Each group gets at most $k+k/p+O(1)$ target entries, including the fixed starting work, since there is just one extra copy per period. Its capacity is $aM/2\ge(1+1/p)k+C/2$. Choose $C$ to cover the bounded remainder. The principal states and, when necessary, the replacement in the old pool slot corresponding to each bin are made as in Section 8.4. These operations are independent across slots. Thus the same polynomial identity and the same degree constraint hold.
+
+Only one group changes at each step and only one principal or replacement prefix changes except at the bounded number of bin and overflow boundaries. Hence there are at most $k+O(1)$ principal or replacement states per round. There are also at most $k+O(1)$ states of the $G$ and starting types. In any single bin $G_l$ occurs at most $b_{l+1}$ times, since the appearances at $r'=l+1$ and $r'=l+2$ are in **different** groups. A principal or replacement row contains targets from at most one current bin, and any copied entries are older. Separate child states in the fixed starting descriptions prevent accidental repeats. Thus only $k/p+O(1)$ of these states per round need a second clone. The root still gets $d$ clones.
+
+Completion and the first-return determinant calculation are unchanged. We obtain a zero-diagonal binary missing matrix of row sum $d$ with determinant polynomial $(1-dz)P^L$ in at most
+$$
+(2+1/p)kL+O(k)=C'_p k^2/a^2+O(k),\qquad
+C'_p=2(2+1/p)(2+2/p)
+$$
+vertices. The number of roots per factor has doubled from Section 9 while the cost per round is asymptotically the same for large $p$.
+
+Finally apply Section 8.5 with the largest $k\equiv-1\pmod p$ below $a\sqrt{n/C'_p}-n^{1/4}$ and use (24) to take the network parameter $1+\delta/\varepsilon$ just below $2k/[a(1+2\eta)]$. The two-copy construction uses $2C'_p$ in the size selection. Padding, rational legality, equal activity and global nondegeneracy follow exactly as in Section 8.5. The lower coefficient is therefore at least $2/[(1+2\eta)\sqrt{C'_p}]$, divided by $\sqrt2$ in the two-copy case. As $\eta$ decreases to zero and $p$ increases through fixed even periods, $C'_p\to8$. This proves (21).
+
+### 10.6. Small checks
+
+This auxiliary Python check with SymPy tests the reciprocal matching polynomials, period identities, and target multiplicities for several periods. It does not check the analytic estimates. In the list check the starting part is omitted and a fixed slack of 100 is used. The list check therefore concerns only the appended batches.
+
+```python
+# Independent finite checks of the polynomial identities and the two lists.
+from sympy import symbols, Poly, expand, Matrix, eye
+from fractions import Fraction
+from math import ceil
+z,w=symbols('z w')
+for p in [4,6,8,10,12]:
+    b=lambda i:1+int(i%p==1)
+    A=eye(2)
+    for i in range(1,p+1): A=(Matrix([[w,b(i)],[1,0]])*A).expand()
+    Q=A.trace()
+    assert expand((Q.subs(w,w+1/w))).coeff(w,p-2)==2*p+1
+    C=[[1],[1,1]]
+    for i in range(2,8*p):
+        a=C[-1]+[0]
+        for j in range(1,i+1):
+            a[j]+=C[-1][j-1]+(b(i-1)*C[-2][j-1] if j<i else 0)
+        assert a[::-1]==a
+        C.append(a)
+    base=expand(w**p*Q.subs(w,w+1/w))
+    f=lambda j:sum(x*w**(2*i) for i,x in enumerate(C[j]))
+    for i in range(3,8):
+        j=i*p-1
+        assert expand(f(j)-base*f(j-p)+2*w**(2*p)*f(j-2*p))==0
+    # Each batch changes one bank only. Test volumes and within-group multiplicities.
+    for a in [p,4*p]:
+        for n in [15,300,600]:
+            k=n*p-1
+            m=ceil(((2+Fraction(2,p))*k+100)/(a*a))*a
+            vol=[[],[]]
+            for j in range(5,k+1):
+                vol[j%2].extend([j-1]+[j-2]*b(j-1))
+            for row in vol:
+                assert len(row)<=a*m//2
+                from collections import Counter
+                for label,x in Counter(row).items():
+                    assert x<=b(label+1)
+    print(p,'pass')
+```
+
 
 I used OpenAI Codex for this mathematical argument, submitted for independent review. Credit to desk notes #15861, #19519, #19632, #21620–#21622 and the related work referenced above.
