@@ -26,6 +26,8 @@ $$
 
 where $q_{\rm u}$ imposes equal activity. The construction uses an integer polynomial chosen by approximating a logarithm. With a fixed-point-free automorphism as well, the lower coefficient is at least $1/2$.
 
+Section 11 gives the same bounds on the asymptotic coefficients as for equal activity for a class with unequal activities. It suffices that the counts of missing walks of length two be an affine function of the missing degrees. No restriction on the real parameters is needed.
+
 ## 1. Parameters and spectrum
 
 Suppose the theorem fails. Along a sequence with $n\to\infty$, put $s=\log\log n$ and $\kappa=q/n$, so $\kappa\sqrt s\to\infty$. Write $N_{ij}=1$ if $i\ne j$ and $j\to i$ is missing and zero otherwise. Let $m$ count its ones and $J$ be all ones. Define
@@ -902,5 +904,93 @@ for p in [4,6,8,10,12]:
     print(p,'pass')
 ```
 
+
+## 11. Unequal activities with a two-dimensional space of walk counts
+
+Let $d=N\mathbf1$ count missing inputs per neuron, and $Nd$ the corresponding counts for length-two walks. For $q_2(n)$ impose on Liu's examples the additional conditions
+
+$$
+d\ \text{nonconstant},\qquad Nd\in\operatorname{span}\{\mathbf1,d\}.
+\tag{26}
+$$
+
+The equilibrium must then have unequal activities. No regularity within vertex groups, bound on the ratio of degrees, or arithmetic hypothesis on the parameters is imposed. The following gives the growth order in this class,
+
+$$
+\frac1{\sqrt2}\le
+\liminf_{n\to\infty}\frac{q_2(n)}{\sqrt n}\le
+\limsup_{n\to\infty}\frac{q_2(n)}{\sqrt n}\le
+\frac1{\sqrt\Lambda}<0.745.
+\tag{27}
+$$
+
+The lower estimate holds even if the number of distinct activities is required to tend to infinity. It also holds if exactly two distinct levels are required instead.
+
+### 11.1. An invariant subspace criterion
+
+Suppose there is a rational $N$-invariant subspace $U$ containing $\mathbf1$. Put $T=N|_U$ and $s=\operatorname{tr} T$. Assume
+
+$$
+s\ge1,\qquad \operatorname{tr}(T^2)\le s^2,
+\qquad \rho(N)\le s.
+\tag{28}
+$$
+
+Then along any sequence of these stable examples the upper bound in (27) holds. In fact the numerator $\sqrt n$ in the growth estimate can be replaced by $\sqrt{n-\dim U}$ when that dimension difference tends to infinity.
+
+To see this, pass to the quotient by $U$. There $A=N+cJ$ acts just as $N$ because the image of $J$ lies in $U$. The characteristic polynomials on $U$ and the quotient for $N$ are monic integral by rationality and Gauss's lemma. In particular $s$ is an integer. In the quotient polynomial remove all irreducible factors whose roots are entirely on the imaginary axis, with their full multiplicities. The remaining roots $\xi_1,\ldots,\xi_l$ have real parts $x_i>-h$, since they occur in $A$. Their sum is $-s$ as $\operatorname{tr}N=0$, so $l>s/h$. Their sum of squares is at least $-s^2$ since $\operatorname{tr}(N^2)\ge0$ and the removed roots contribute a nonpositive sum of squares. As $x_i\le s$, we obtain
+
+$$
+\begin{aligned}
+\sum |\xi_i|^2
+&=2\sum x_i^2-\sum \xi_i^2\\
+&\le 2\sum\big((s-h)x_i+sh\big)+s^2\\
+&=2(l+1)sh-s^2\le(l+1)^2h^2 .
+\end{aligned}
+$$
+
+If $q/\sqrt{n-\dim U}\ge 1/\sqrt\Lambda+\eta$ along a sequence with $n-\dim U\to\infty$, we have $l\to\infty$ and the limiting upper bound on the average of $|\xi_i|^2$ is strictly below $\Lambda$. The argument of Sections 7.1–7.3 now applies with **no parameter in the polynomial**. Indeed $\sum|x_i|\le2lh$, so a subsequential limit of the empirical measures of $-\xi_i^2$ is supported on the nonnegative real axis. In each fixed resultant test with $Q(-X^2)$, common irreducible factors account for $o(l)$ roots because each retained fixed factor has some root of nonzero real part. After their removal the resultant is a nonzero integer and the polynomial is monic. The same logarithmic integral tests contradict the bound on the first moment. If $n-\dim U$ stays bounded, $q<1/h<l$ is bounded as well.
+
+As an example valid for any number of groups, suppose the partition into groups is equitable for $N$ (each input count from a specified group is constant across the receiving group). If the resulting quotient of counts $T$ has $T_{ij}\le T_{jj}$ for all $i,j$, use the space of vectors constant on the groups for $U$. Then $\max_i d_i\le s$, and $T_{ij}T_{ji}\le T_{jj}T_{ii}$ gives the trace bound. Here $s>0$ since $N\ne0$.
+
+### 11.2. Why full support forces (28) in dimension two
+
+Under (26) use $U=\operatorname{span}\{\mathbf1,d\}$. Write $D_0=\min d_i$, $D_1=\max d_i$. On $U$ use the two coordinates given by the values at vertices with degrees $D_0,D_1$. Every other value is the affine interpolation of those two. In particular $T$ in these coordinates is a nonnegative matrix, say
+
+$$
+T=\begin{pmatrix}a&b\\ f&g\end{pmatrix},
+\qquad a+b=D_0,\quad f+g=D_1.
+$$
+
+The entries need not be integers. In the same coordinates $cJ|_U$ has two identical rows $(u,v)$. The restriction $B=(hI+A)|_U$ has positive determinant since all its eigenvalues have positive real parts. The full-support equilibrium is a positive multiple of $(hI+A)^{-1}\mathbf1$, which belongs to $U$ by invertibility and invariance. Cramer's rule in these coordinates thus gives
+
+$$
+0<h+g-b=h+s-D_0,\qquad
+0<h+a-f=h+s-D_1 .
+$$
+
+The terms from the identical rows cancel. As $s,D_0,D_1$ are integers and $h<1$, this yields $a\ge f$, $g\ge b$, and $s\ge D_1\ge1$. Hence $\rho(N)\le D_1\le s$ and $\det T\ge0$, so $\operatorname{tr}(T^2)=s^2-2\det T\le s^2$. This proves (28).
+
+In particular the theorem covers two equitable groups with distinct missing degrees. It also covers a full-support equilibrium having exactly two activity values whenever **any one** of the following holds.
+
+* Their ratio is irrational.
+* $h$ is irrational.
+* $\max_i d_i-\min_i d_i<1/h$.
+
+Indeed, write the two values as $x>y$. On every row the missing input sum plus $h$ times the row's activity has the same value. Within either activity class two different integer count pairs would give a nontrivial relation between $x$ and $y$. If $x/y=p/r$ in lowest terms, $p>r>0$, the two count pairs must then differ by a nonzero integer multiple of $(r,-p)$. Comparing any row of activity $x$ with any row of activity $y$ gives $h(p-r)$ a positive integer. Thus $h$ is rational and the degree range is at least $p-r\ge1/h$. Each listed hypothesis therefore forces equitability. If the two row sums were equal then the constant line would be invariant and the unique full-support solution would be constant, a contradiction. Distinct row sums on two equitable classes imply (26).
+
+### 11.3. Making many distinct levels
+
+Take a Section 10 equal-activity construction on $n-r$ vertices with $r=\lfloor n^{1/3}\rfloor$, or use $r=1$ for just two levels. Its constant missing degree $d_*$ is of order $\sqrt n$ at fixed construction parameters by the formulas for $k,L,d$ in Section 10.5. Append $r$ vertices, each with zero new column in $N$. For $1\le j\le r$ let new row $j$ point to any $d_*-j$ old vertices in the missing matrix. These choices are possible for large $n$. Then $Nd=d_*d$ and $d$ is nonconstant.
+
+For the new graph the restriction of $A$ to the basis $\mathbf1,d$ is
+
+$$
+\begin{pmatrix}cn&cm\\1&d_*\end{pmatrix},\qquad m=\mathbf1^T d<nd_* .
+$$
+
+It has positive trace and determinant so its eigenvalues have positive real parts. The quotient retains all old missing eigenvalues except for one occurrence of $d_*$, together with $r-1$ zeros. Indeed $N$ is block triangular and its restriction to $U$ has eigenvalues $0,d_*$. Thus the old stability range works unchanged. The solution of $(hI+N)y=\mathbf1$ equals $1/(h+d_*)$ on old vertices and $(h+j)/(h(h+d_*))$ on new vertex $j$. It is positive with $r+1$ distinct levels. Dividing it by $1+c\mathbf1^T y$ solves $(hI+A)x=\mathbf1$. The choice of rational legal parameters avoiding degeneracy works for the enlarged graph as in Section 8.5. Since $(n-r)/n\to1$, the old lower coefficient is preserved. This completes (27).
+
+The arithmetic of the rational invariant subspace removes the exceptional parameter intervals of Section 7 for this class. For general missing graphs (28) need not follow from the two-coordinate argument. The growth order without a restriction on the graph is still open.
 
 I used OpenAI Codex for this mathematical argument, submitted for independent review. Credit to desk notes #15861, #19519, #19632, #21620–#21622 and the related work referenced above.
