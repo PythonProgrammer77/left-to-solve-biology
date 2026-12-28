@@ -17,14 +17,14 @@ This holds without any arithmetic condition on the parameters, global nondegener
 
 Sections 6–7 give additional bounds. Rational rank-one parameters of polynomial height allow $O(n/\log\log n)$. For equal activity, the Schur–Siegel–Smyth trace constant improves the upper coefficient of $\sqrt n$ in desk note 19519. An extension covers some unequal-activity networks and bounds the widths of exceptional parameter intervals.
 
-**Lower bound.** Section 8 builds on the binary realization of [PR 1259](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1259). It gives
+**Lower bound.** Sections 8 and 9 build on the binary realization of [PR 1259](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1259). The periodic extension in Section 9 gives
 
 $$
 \liminf_{n\to\infty} \frac{q^*(n)}{\sqrt n}\ge
-\liminf_{n\to\infty} \frac{q_{\rm u}(n)}{\sqrt n}\ge \frac1{\sqrt{12}},
+\liminf_{n\to\infty} \frac{q_{\rm u}(n)}{\sqrt n}\ge \frac12,
 $$
 
-where $q_{\rm u}$ imposes equal activity. The construction uses an integer polynomial chosen by approximating a logarithm. It also improves the lower bound with a fixed-point-free automorphism.
+where $q_{\rm u}$ imposes equal activity. The construction uses an integer polynomial chosen by approximating a logarithm. With a fixed-point-free automorphism as well, the lower coefficient is at least $1/\sqrt8$.
 
 ## 1. Parameters and spectrum
 
@@ -528,5 +528,178 @@ Choose rational $q>1$ just below this bound minus one, within one unit, and set 
 
 Divide by $\sqrt n$, let $n\to\infty$ at fixed $\eta$, and then let $\eta\downarrow0$. This proves both lower bounds. The argument is asymptotic. The initial polynomial and the minimum size needed for the construction can be very large.
 
+
+## 9. Periodic paths give a lower coefficient of one half
+
+The following strengthens Section 8. Keep its notation for the threshold variants. I obtain, also with rational legal parameters,
+
+$$
+\liminf\frac{q^*(n)}{\sqrt n}
+\ge\liminf\frac{q_{\rm u}(n)}{\sqrt n}\ge\frac12,
+\qquad
+\liminf\frac{q_{\rm a}(n)}{\sqrt n}\ge\frac1{\sqrt8}.
+$$
+
+All limits here are as $n\to\infty$. The method uses just one weight 2 per period, which keeps the spectral approximation on a circle of radius strictly below one while the mean weight approaches one. We first fix an even period $p\ge4$ and an arbitrarily small $\eta>0$. All implicit constants until the final limits may depend on these choices and the fixed polynomials constructed from them.
+
+### 9.1. Periodic transfer equation
+
+Let $b_i=2$ when $i\equiv1\pmod p$, and $b_i=1$ otherwise. Write $D_0=D_1=1$ and
+
+$$
+D_j(z)=D_{j-1}(z)+b_{j-1}z^2 D_{j-2}(z),\qquad
+R_j(w)=w^jD_j(1/w).
+$$
+
+Thus $R_j=wR_{j-1}+b_{j-1}R_{j-2}$ with $R_0=1,R_1=w$. The roots of $R_j$ are imaginary, since it is the characteristic polynomial of the real skew path matrix with upper weights $\sqrt{b_i}$ and opposite lower weights. Equivalently $i^{-j}R_j(ix)$ is the characteristic polynomial of the symmetric path with the same positive weights.
+
+Put $T_i(w)=\left(\begin{smallmatrix}w&b_i\\1&0\end{smallmatrix}\right)$ and $Q(w)=\operatorname{tr}(T_p\cdots T_1)$. This is even monic of degree $p$ with nonnegative integer coefficients, constant 3, next-to-leading even coefficient $p+1$, and positive coefficient at degree 2. Indeed the trace enumerates cyclic choices of disjoint dimers of weight $b_i$ with uncovered vertices of weight $w$. The product has determinant 2. Put $r=1/\sqrt2$ and use the equation
+
+$$
+Q(w)=t^{-1}+2t,\qquad t'=1/(2t). \tag{14}
+$$
+
+For $|t|=r$ the $p$ solutions $w$ are all imaginary and simple, uniformly separated from zero. Here are details to cover even the endpoints. At $w=ix$, conjugate the factors by $\operatorname{diag}(i,1)$ and divide by $i$ to get $\left(\begin{smallmatrix}x&-b_j\\1&0\end{smallmatrix}\right)$. The product divided by $\sqrt2$ has determinant 1 and trace $i^{-p}Q(ix)/\sqrt2$. A trace $2\cos\theta$ thus imposes multiplier $e^{i\theta}$ on the recurrence
+
+$$
+v_{j+1}=xv_j-b_j v_{j-1}
+$$
+
+after normalization. In detail, take $v_j=d_j u_j$ with $d_{j+1}/d_j=\sqrt{b_{j+1}}$. Then $d_{j+p}=\sqrt2 d_j$, and $xu_j=\sqrt{b_{j+1}}u_{j+1}+\sqrt{b_j}u_{j-1}$ with $u_{j+p}=e^{i\theta}u_j$. This is a Hermitian cyclic eigenproblem. Every eigenvalue has geometric multiplicity one. For a double eigenvector space the transfer product would have to be scalar. It is a power of the weight-one matrix times a single weight-two matrix, and these two invertible matrices do not commute at any $x$. Thus the $p$ eigenvalues are real and distinct and give all solutions. Finally $Q(0)=3>2\sqrt2$. Compactness gives a positive lower bound on $|Q'|$ on these bands.
+
+For $k=pN-1$, Cayley–Hamilton applied to a cyclic shift of the transfer product gives
+$$
+R_k(w)=R_{p-1}(w)\frac{t^{-N}-(t')^{-N}}{t^{-1}-(t')^{-1}}. \tag{15}
+$$
+To verify (15) start at $(R_0,R_{-1})=(1,0)$, using $T_0$ as the first factor. This gives $R_1=w$ and the same trace and determinant by cyclicity. The bottom components after zero and one periods are $0$ and $R_{p-1}$, which proves (15). Repeated roots use the continuous value.
+
+### 9.2. Integral initial data
+
+We construct a fixed polynomial
+$$
+F(t,w)=1+\sum_{h=1}^H \sum_{d=0}^{p-1} f_{hd}t^h w^d,\qquad f_{hd}\in\mathbb Z,\qquad f_{1,p-1}=a
+$$
+for a sufficiently large positive integer $a$. All approximations below are on (14). Write $t(w)$ for the small root at infinity, $t(w)=w^{-p}(1+O(w^{-2}))$. Along the positive real axis it lies in $(0,1/2]$, tending to $1/2$ as $w\downarrow0$.
+
+Choose $0<\beta<1$ so close to 1 that $2/(1+\beta)<1+\eta/2$. Use the analytic function
+$$
+g(t,w)=\frac{t Q'(w)}{p(1-2\beta t^2)}.
+$$
+It has leading term $1/w$ at infinity on the small sheet. Choose $r<r_1<\min(1,r/\sqrt\beta)$. We can arrange a nonvanishing $F$ on $0<|t|\le r_1$, with an analytic logarithm satisfying
+$$
+\log F = a g + O(1)
+$$
+uniformly there, with the error bounded independently of $a$. The error vanishes to order at least two in $1/w$ at infinity. We prove these assertions to make explicit the integrality constraint.
+
+In order of increasing $l=ph-d\ge1$, choose real corrections $c_{hd}$ of absolute value at most $1/2$ to the logarithm $ag$, one term $c_{hd} t^h w^d$ at a time. In $\exp(ag+\sum c_{hd}t^hw^d)$, round the coefficient of the corresponding basis term to an integer. This is triangular. Indeed $t^h w^d$ starts with $w^{-l}$ with leading coefficient one and these orders run through all positive integers exactly once. Match successively to the already chosen integer combination at infinity, adjusting the next coefficient by at most $1/2$. At $l=1$ the correction is zero. The correction series converges and stays uniformly bounded even on a slightly larger closed disk in $t$ on (14), by the geometric bound and $|w|=O(|t|^{-1/p})$.
+
+For clarity, the exponential really does admit a convergent expansion in this basis, beyond $|t|=r_1$. For nonzero $t$ reduce it modulo the monic polynomial $Q(w)-1/t-2t$ in $w$. The remainder of degree below $p$ depends holomorphically on $t$ even at multiple roots, for example by applying the exponential to the companion matrix and then to the coefficient vector of 1. Near zero the $p$ roots scaled by $t^{1/p}$ approach distinct roots of unity. Interpolating in this scaled variable, the constant remainder coefficient tends to 1 and the coefficient of $w^d$ for $d>0$ is $O(|t|^{d/p})$. Thus these coefficients extend across zero. Their Taylor series have exactly the integer coefficients just constructed by triangular uniqueness. Truncate in $t$ so the relative error is less than $1/2$ uniformly, keeping at least $h=1$. This is possible also near zero by the bound on $w$. The analytic logarithm is the corrected logarithm plus the convergent logarithm of the relative perturbation of 1. This proves the assertions, including the order-two error.
+
+For real $w>0$, set
+$$
+E=(F(t,w)+F(t,-w))/2,\quad O=(F(t,w)-F(t,-w))/2,\qquad t=t(w).
+$$
+Choose $a$ large enough that
+$$
+E>0,\qquad O>0,\qquad aE-wO>0. \tag{16}
+$$
+In fact $F$ is real and positive on both real branches by continuation from infinity. Put $G=(\log F(t,w)-\log F(t,-w))/2$. Then $G=ag+O(1)$ there, with the error $O(w)$ near zero and $O(w^{-3})$ near infinity by oddness and Cauchy estimates on fixed neighborhoods. The positive function $g$ is of order $w$ near zero and $1/w$ near infinity. Moreover
+$$
+1-wg=\frac{t(pQ-wQ'-2p(1+\beta)t)}{p(1-2\beta t^2)}>0.
+$$
+The last numerator in parentheses is positive by $pQ-wQ'\ge3p$ and $t\le1/2$, and $1-wg$ is asymptotic to $2(p+1)/(pw^2)$ at infinity. Consequently $G>0$ and $wG<a$ for sufficiently large $a$, with $G/w$ bounded below by a positive constant near zero and $a-wG$ bounded below by a positive multiple of $w^{-2}$ at infinity. This gives (16) from $O/E=\tanh G$ and also
+$$
+\lim_{w\downarrow0}O/w>0,\qquad
+\lim_{w\to\infty} w^2(aE-wO)>0. \tag{17}
+$$
+
+### 9.3. Location of all roots
+
+For $j\ge pH$ put
+$$
+P_j(z)=D_j(z)+\sum_{h,d} f_{hd}z^{ph-d}D_{j-ph}(z),\qquad H_j(w)=w^jP_j(1/w).
+$$
+These are integral and $P_j$ satisfies the same recurrence as $D_j$ for $j\ge pH+2$ by periodicity. For $k=pN-1$ we have
+$$
+\limsup_{N\to\infty}\frac{k}{a}\max_{H_k(w)=0}|\Re w|\le 1+\eta. \tag{18}
+$$
+Indeed take a root off the imaginary axis and choose $|t|<r$ in (14), possible by Section 9.1. Then (15) gives
+$$
+t^{-N}F(t,w)=(t')^{-N}F(t',w).
+$$
+The common path factor has only imaginary roots. The first $F$ is bounded away from zero and the second has at most polynomial growth in $1/|t|$. Hence $\rho=\log(r/|t|)=O(1/N)$. Along a subsequence take $t/|t|\to e^{i\theta}$ and $w\to w_0$ with $w_0$ imaginary. Put $t_0=r e^{i\theta}$. Then
+$$
+2N\rho\to\log|F(\overline{t_0},w_0)|-\log|F(t_0,w_0)|.
+$$
+Implicit differentiation in the radial variable $\rho$ gives
+$$
+|\Re w|/\rho\ \to\ 2\sqrt2\,|\sin\theta|/|Q'(w_0)|.
+$$
+Indeed $Q$ varies at $\rho=0$ with derivative $-2i\sqrt2\sin(\arg t)$, while the base solution stays imaginary as the argument varies. Simplicity guarantees the expansion also at $\sin\theta=0$. Since $Q'(w_0)$ is purely imaginary, substituting the logarithmic approximation bounds the subsequential limit in (18) by
+$$
+\frac{2(1+\beta)\sin^2\theta}{(1-\beta)^2+4\beta\sin^2\theta}+O(1/a)\le\frac2{1+\beta}+O(1/a).
+$$
+We chose $a$ sufficiently large for this to be at most $1+\eta$. The error is uniform by the lower bound on $|Q'|$ and the bounded logarithm error.
+
+### 9.4. Positivity of the starting coefficients
+
+We verify, for all sufficiently large $j$, positivity through the actual degree and
+$$
+[z^{2l+1}]P_j\le a[z^{2l}]P_j. \tag{19}
+$$
+We give coefficient details because pointwise positivity of the function alone would not suffice.
+
+Write $n_j=\lfloor j/2\rfloor$, $U_j(X)=D_j(\sqrt X)$ and $c_{jl}=[X^l]U_j$. Then
+$$
+U_j(X)=\prod_{i=1}^{n_j}(1+\lambda_{ji}X),\qquad 0<c\le\lambda_{ji}\le C
+$$
+for constants depending only on $p$. The factors use the squared positive eigenvalues of the symmetric path. At even size its bipartite block is bidiagonal with diagonal $\sqrt{b_{2i-1}}$ and subdiagonal 1. Inverse entries are signed reciprocal products of consecutive diagonal entries, bounded geometrically in distance since every $p/2$ successive factors include $\sqrt2$. This bounds the inverse operator norm by the maximum row and column sums. The odd-size block has an extra row, preserving the lower singular bound. Row and column sums give the upper bound as well.
+
+Here are the coefficient comparisons we use for fixed nonnegative integers $h,e$. Out-of-range coefficients are zero. Pass to subsequences as needed.
+
+* When $l/n_j$ stays away from both endpoints, choose $X>0$ satisfying $\sum_i \lambda_{ji}X/(1+\lambda_{ji}X)=l$. Along a subsequence let $X\to X_0\in(0,\infty)$ and $w=1/\sqrt{X_0}$. Then
+$$
+\frac{c_{j-ph,l-e}}{c_{jl}}\longrightarrow X_0^e w^{ph} t(w)^h. \tag{20}
+$$
+* If $l/n_j\to0$, then for $e=0$ the ratio tends to 1, and for $e>0$ it tends to zero.
+* If $l/n_j\to1$ and $e\le ph/2$, the ratio tends to zero for $e<ph/2$ and to $2^{-h}$ for $e=ph/2$. If $e<ph/2$ and $l<n_j$, multiplying the ratio by $c_{jl}/c_{j,l+1}$ instead gives a limit of $2^{-h}$ when $e=ph/2-1$ and zero for smaller $e$, provided the shifted coefficient with denominator $c_{j,l+1}$ is interpreted at the same numerator index $l-e$. This last assertion just replaces $l$ by $l+1$ and $e$ by $e+1$.
+
+To prove (20), at the indicated $X$ the normalized coefficients $c_{js}X^s/U_j(X)$ are probabilities for a sum of independent Bernoulli variables with success probabilities $\lambda_{ji}X/(1+\lambda_{ji}X)$. For the shorter path the mean and variance differ by $O(1)$ by eigenvalue interlacing, since removing $ph$ vertices changes the positive eigenvalue counting function by at most $ph$, and the probability and variance functions of an eigenvalue have bounded total variation. At bounded distance from the mean the point probabilities for either path are asymptotic to the reciprocal of $\sqrt{2\pi}$ times the reciprocal standard deviation. Indeed in Fourier inversion the centered characteristic function at $v$ divided in argument by the standard deviation tends to $e^{-v^2/2}$ by Taylor expansion, with remainder $O(|v|^3/\sqrt j)$ for fixed $v$. The modulus is bounded by $\exp(-2\operatorname{Var}\sin^2(\theta/2))$ at original frequency $\theta\in[-\pi,\pi]$, giving an integrable Gaussian bound after rescaling. The variances grow linearly. Thus the probability ratio tends to one. Finally $U_{j-ph}(X)/U_j(X)\to w^{ph} t(w)^h$ by the positive period transfer matrix at positive $w$. Its top eigenvalue is $1/t(w)$, and the positive leading coefficient in each of the finitely many residue classes stays away from zero on compact positive intervals.
+
+For the endpoint assertions, the ratio for fixed $e>0$ reduces to the case $e=0$ at the low end via
+$$
+c_{j,l-1}/c_{jl}\le l/(c(n_j-l+1)).
+$$
+This follows by counting extensions of subsets in the elementary symmetric polynomial. Removing a fixed number of end vertices changes $c_{jl}$ by a relative $o(1)$ there, since a matching that uses a removed bond contributes at most $2c_{j,l-1}$ for that bond. For the high end use the reversed polynomials normalized to constant one, with factors $1+X/\lambda_{ji}$. For these the same extension bound applies with the reciprocal weights. Removal of $ph$ vertices again changes coefficients of index $o(j)$ by a relative $o(1)$. To see this, sort the reciprocal weights of both paths and pad the shorter list with zeros. Interlacing and bounded range give a bounded sum of absolute coordinate differences by integrating the counting-function difference. For an elementary symmetric polynomial of order $s=o(j)$, the logarithmic derivative in any one weight along the straight interpolation of these lists is $O(s/j)$, by the extension bound using at least $n_j-ph$ entries bounded below. Thus the ratio tends to one, also trivially at $s=0$. The original leading coefficients have ratio tending to $2^{-h}$. For even size this follows from the unique perfect matching. For odd size $j=2n+1$, the unmatched vertex must be $2i+1$, $0\le i\le n$, so the leading coefficient is $\sum_{i=0}^n\prod_{l=1}^i b_{2l-1}$. Grouping into periods of $p/2$ shows the same limit. This proves the comparisons.
+
+Apply the comparisons to $E_l=[z^{2l}]P_j$, $O_l=[z^{2l+1}]P_j$. The shifts $e$ in their sums are $(ph-d)/2$ for even $d$ and $(ph-d-1)/2$ for odd $d$, respectively. Thus in the interior their ratios to $c_{jl}$ tend to $E,wO$ of (16). Near the high end the ratios tend to $F(1/2,0)>0$ and zero, respectively. To get strict positivity for the latter when $l<n_j$, divide $O_l$ instead by $c_{j,l+1}$. The limit is $\sum_h f_{h1}2^{-h}=\lim_{w\downarrow0}O/w>0$. At $l=n_j$ the odd coefficient is zero by the shifts. There are no higher terms.
+
+Near the low end the ratios tend to $1,a$. For $l=0$ (19) is equality. For $l\ge1$ divide $aE_l-O_l$ by $c_{j,l-1}$. The terms of shift zero together give
+$$
+a(c_{jl}-c_{j-p,l})/c_{j,l-1}\to a(p+1).
+$$
+Indeed in this difference at least one of the last $p$ bonds is used. For each specified one, the weighted count of possibilities divided by $c_{j,l-1}$ tends to that bond's weight. One can bound the remaining choices between those on the path shortened by $2p$ and those on the full path. Double counting costs $O(c_{j,l-2}/c_{j,l-1})=o(1)$. The weights sum to $p+1$. Terms of shift 1 give their coefficients in the limit, and larger shifts give zero. Thus the limit is
+$$
+a(p+1)+a f_{1,p-2}-f_{1,p-3}
+=\lim_{w\to\infty} w^2(aE-wO)>0
+$$
+by the expansion $t=w^{-p}(1-(p+1)w^{-2}+O(w^{-4}))$ and (17). This proves (19) and strict positivity through degree $2n_j$ by subsequence compactness.
+
+### 9.5. Realization and count
+
+We now use Section 8.4 with $k=pN-1$, $P=P_k$ from this section, and a sufficiently large fixed $J\ge pH+2$. Both $P_{J-1},P_J$ have the required positive coefficients through their actual degrees and satisfy (19). Their constant and linear coefficients are $1,a$. Thus the same finite starting rule works. In the growing recurrence replace the two copies of $G_l$ by $b_{l+1}$ copies, since
+$$
+P_j=P_J+z^2\sum_{l=J-1}^{j-2} b_{l+1}P_l .
+$$
+Now $m_k=[z^2]P=(1+1/p)k+O(1)$ and we again take $L=2\lceil m_k/a^2\rceil$, $d=aL$, $M=d/2$. The number of target entries at each stage is still $[z^2]P_j\le m_k$ in the growing recurrence. The lists, available slots, degree completion and first-return calculation are unchanged.
+
+There is one more saving in the clone count. Of the $k+O(1)$ states of type $G_l$ per round only $k/p+O(1)$ need a second clone. Indeed a target $G_l$ is appended only once to the growing sequence of lists, with multiplicity $b_{l+1}$. Prefix reuse and copying a row never increase an individual multiplicity in a row, since the overflow targets come from the current round and all copied entries are older. There are still at most $k+O(1)$ principal and replacement states per round as the bin prefixes increase by at most two at a time. Thus the total order is at most
+$$
+(2+1/p)kL+O(k)=C_p k^2/a^2+O(k),
+\qquad C_p=2(2+1/p)(1+1/p).
+$$
+The row sum is $d$ and the determinant is $(1-dz)P^L$. Possible missing leading terms of $P$ merely give more zero eigenvalues.
+
+As in Section 8.5 take the largest $k\equiv-1\pmod p$ below $a\sqrt{n/C_p}-n^{1/4}$ and fill the remaining vertices there described. In the automorphism variant replace $C_p$ by $2C_p$ and use two copies. By (18) we can again take $t=1+\delta/\varepsilon$ just below $k/[a(1+2\eta)]$, with rational legal nondegenerate parameters as before. The limiting lower coefficients obtained this way are at least $1/[(1+2\eta)\sqrt{C_p}]$ and $1/[(1+2\eta)\sqrt{2C_p}]$. Letting $\eta$ decrease to zero and the fixed even period grow proves the bounds of Section 9. This conclusion concerns asymptotic growth. It does not provide small examples at the limiting coefficients.
 
 I used OpenAI Codex for this mathematical argument, submitted for independent review. Credit to desk notes #15861, #19519, #19632, #21620–#21622 and the related work referenced above.
