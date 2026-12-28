@@ -30,6 +30,8 @@ Section 11 gives the same bounds on the asymptotic coefficients as for equal act
 
 Section 12 uses the number of length-two walks of the missing graph to get $q=O_\eta(n/\log n)$ if this count is at most $n^{2-\eta}$ for fixed $\eta>0$. This applies to arbitrary real parameters. In particular it holds if the activity ratio is at most $n^{1-\eta}$.
 
+Section 13 proves square-root growth with $c=1$ in the class having at least $n$ missing edges and at most $2\sqrt n$ missing two-step walks per missing edge on average. It gives bounds for other rational and irrational parameters, including a lower bound on the number of nonzero eigenvalues.
+
 ## 1. Parameters and spectrum
 
 Suppose the theorem fails. Along a sequence with $n\to\infty$, put $s=\log\log n$ and $\kappa=q/n$, so $\kappa\sqrt s\to\infty$. Write $N_{ij}=1$ if $i\ne j$ and $j\to i$ is missing and zero otherwise. Let $m$ count its ones and $J$ be all ones. Define
@@ -1065,5 +1067,120 @@ $$
 As $m=o(rl)$, we obtain $M_r\le n^{-r/20}$ and then $M_i\le n^{-p/110}$ for $10L\le i\le r$. This is (7). Section 5 now applies unchanged, since $p\log n/m\to\infty$ and $D/h>m/T$. The contradiction proves (29).
 
 These bounds require no exceptions for isolated real parameters. They still allow graphs with many missing walks through a small number of vertices and a very large activity ratio.
+
+## 13. Square-root growth with an average walk condition
+
+Write $W_j=\mathbf1^T N^j\mathbf1$ and
+$$
+w=W_2/m,\qquad L=\max(W_2^{1/3},m/n).
+$$
+Here $w$ counts the mean number of one-step extensions of a missing edge, with the direction for matrix multiplication. Section 1 gives $w\ge1$ because every nonempty column implies a nonempty row at the same index. Use $c\ge c_0>0$ for a fixed constant $c_0$ throughout this section except where indicated.
+
+**Theorem.** Suppose $c$ is rational with numerator and denominator at most $n^K$ for fixed $K$. Then
+$$
+q=O_{c_0,K}(\sqrt n\log n+w).
+\tag{30}
+$$
+The following improvements hold.
+
+* If $m\ge n$ then $q=O_{c_0,K}(w+\min(\sqrt n,L))$. In particular if $W_2\le n^{3/2}$ and $m\ge n$, then $q=O_{c_0,K}(W_2^{1/3})$.
+* Even without the lower bound on $m$, if $w\le n^{1/2-\eta}$ for fixed $\eta>0$, then $q=O_{c_0,K,\eta}(\sqrt n)$.
+
+Consequently the supremum has order $\sqrt n$ in the class with $m\ge n$, $W_2\le 2m\sqrt n$, and $c=1$. The same order holds allowing $c\ge1$ rational of polynomially bounded height. Neither equality of activities nor a bound on the maximum degree is required. For the lower bound, Section 10 has $w=d$ and $d/\sqrt n\to\sqrt{2(2+2/p)/(2+1/p)}$ at fixed period $p$, by the formulas for $k,L,d,C'_p$ there (the letters $p,L$ have different meanings there). This ratio is below 2. Use $c=1$ by taking $\varepsilon=1/(t+1)$ and $\delta=(t-1)/(t+1)$, where $t=1+\delta/\varepsilon$ is chosen rational just below the strip bound. Then $h=1/t$ and $q=t(t-1)/(t+1)$, so the asymptotic coefficient is unchanged and legality holds for large $t$. Global nondegeneracy can still be imposed. For a fixed graph the principal determinants of $hI+N+J$, and those with a column replaced by ones, have leading coefficients one in degrees equal to their order and one less than their order, respectively. Scaling the original matrix by a positive scalar does not change the required nonvanishing. Avoid finitely many values of $h$.
+
+### 13.1. The shortest cycle forces a minimum number of eigenvalues
+
+For arbitrary real $c\ge c_0$, let $p$ again count the nonzero non-Perron eigenvalues, with multiplicity, as in Section 1. Then
+$$
+p\ge C(c_0) q/\sqrt n
+\tag{31}
+$$
+for some positive constant. To prove this assume there is a sequence with $p\sqrt n/q\to0$. Then $m<pn/q=o(\sqrt n)$, $ph=o(1/\sqrt n)$, $D<ph$ and $1\le W_2\le m^2=o(n)$. Put $Z=W_2/n$. By Section 12.1 and the trace identity,
+$$
+\begin{aligned}
+\sum |\mu_i|^2
+ &=2\sum (\Re\mu_i)^2+2c(nD-m)+D^2-\operatorname{tr}N^2\\
+ &\le 8p^2h^2+2(1+1/c)Z-\operatorname{tr}N^2 .
+\end{aligned}
+\tag{32}
+$$
+In particular there are no reciprocal pairs eventually. The sum of squares of the moduli is $O(Z)$ and the sum of absolute real parts is $o(\sqrt Z)$. On $|z|=Z^{-1/2}$ the product of the non-Perron factors $1-z\mu_i$ is bounded in modulus by a uniform constant. Group conjugate pairs and use $1+2|\Re\mu_i||z|+|\mu_i|^2|z|^2$ for each quadratic, and $1+|\Re\mu_i||z|$ for each real root. Thus the determinant coefficients from Section 3 satisfy, uniformly for $j\ge1$,
+$$
+M_j=|v_j+cw_j|/\lambda\le C Z^{(j-1)/2},
+$$
+by Cauchy's bound and $\lambda\ge1$, including zero coefficients beyond the degree.
+
+Let $g$ be the length of a shortest cycle in $N$, which exists by Section 1. Write $C_j$ for the number of directed simple cycles of length $j$, up to rotation. The determinant lemma as a formal series gives
+$$
+\det(I-zA)=\det(I-zN)\left(1-cz\sum_{j\ge0}W_j z^j\right).
+$$
+Since $v_g=-C_g$ and $v_1,\ldots,v_{g-1}=0$, we have $v_g+cw_g=-C_g-cW_{g-1}$. Each walk of positive length can be extended, so $W_{g-1}\ge W_2$ for $g\ge3$. As $\lambda/(nc)\to1$, this implies $M_g\ge Z/2$. Thus $g\ge4$ is impossible. For $g=3$ the coefficient at four is
+$$
+v_4+cw_4=-C_4+c(nC_3-W_3).
+$$
+Both $W_3$ and $C_4$ are at most $m^2$, since the first and third oriented edges of an ordered three-step walk specify all four positions, and a fourth edge closing the walk is unique if present. Hence $M_4\ge1-o(1)$, also impossible. This proves (31).
+
+### 13.2. A bound from three successive steps
+
+For all real $c>0$, every non-Perron eigenvalue satisfies
+$$
+|\mu|\le 10 L.
+\tag{33}
+$$
+In fact $\|N^3\|_{\infty}\le W_2$, where the norm is the maximum absolute row sum. Also $W_{j+3}\le W_2 W_j$ and $W_2/n\le W_2^{2/3}$ since $W_2\le n^3$. Thus $W_j/n\le L^j$ for every $j\ge0$. If $|\mu|>10 L$, both $\mu$ and $\lambda$ lie outside the spectral radius of $N$. The rank-one eigenvalue equation there is
+$$
+x=c\sum_{j\ge0} W_j x^{-j}.
+$$
+Subtract the equations at the two distinct roots and divide by their difference. Since $|\mu|\le\lambda$,
+$$
+1\le\frac c\lambda\sum_{j\ge1} j W_j |\mu|^{-j}
+\le \sum_{j\ge1} j 10^{-j}<1.
+$$
+Here the difference quotient for $x^{-j}$ is bounded by $j/(\lambda|\mu|^j)$ by factoring the difference of powers. This proves (33).
+
+Put $E=p^{-1}\sum|\mu_i|^2$. Use $\sum |\Re\mu_i|\le 2ph$ together with (33) to bound the first term of (32) in two ways. Since $m<pn/q$, we get
+$$
+E\le C(c_0)\left(\min\left(\frac{p}{q^2},\frac Lq\right)+\frac wq\right).
+\tag{34}
+$$
+
+### 13.3. Arithmetic and the size of the network
+
+By arithmetic-geometric mean and the last nonzero coefficient of $\det(I-zA)$,
+$$
+E^{p/2}\ge\prod_{i=1}^p|\mu_i|=\frac{|v_{p+1}+cw_{p+1}|}{\lambda}.
+\tag{35}
+$$
+For rational $c$ of height at most $n^K$, the numerator on the right is at least $n^{-K}$ and $\lambda\le 2n^{K+1}$. Thus $E\ge \exp(-C_K\log n/p)$ for $n\ge2$. If $p\ge\log n$, then $E$ is bounded below by a positive constant. Equation (34) gives $q=O(w+\sqrt n)$ and also $q=O(w+L)$. For $p<\log n$, (31) gives $q=O(\sqrt n\log n)$. This proves (30).
+
+If $m\ge n$ then $p>q$ by (1). For $p<\log n$ this already suffices for the improved bound because $L\ge n^{1/3}$. If also $W_2\le n^{3/2}$, then $w\le W_2/n\le W_2^{1/3}$ and $m/n\le W_2/n$, giving the stated consequence.
+
+Now suppose $w\le n^{1/2-\eta}$ and $q/\sqrt n\to\infty$. Then $p\to\infty$ by (31), and $p<\log n$ eventually by the large-$p$ case. Equation (34) implies $E=O((\log n)/n+n^{-\eta})$ while (35) gives $E\ge n^{-o(1)}$. This contradiction proves the final rational assertion.
+
+### 13.4. Fixed irrational parameters
+
+Suppose instead that $c>0$ is fixed and for some $s\ge2$ and $b_0>0$ satisfies
+$$
+|c-a/b|\ge b_0 b^{-s}
+\quad(a\in\mathbb Z,\ b\ge1).
+$$
+Then
+$$
+q=O_{c,s,b_0}\left(n^{s/(s+1)}+(w n^{s-1})^{1/s}\right).
+\tag{36}
+$$
+For example the hypothesis with $s=2$ holds at $c=\sqrt2$ by factoring $2b^2-a^2$ for rational approximations within unit distance. It gives $q=O(n^{2/3}+\sqrt{nw})$.
+
+Indeed we may take $q\ge n^{2/3}$, so $p\gg n^{1/6}$ by (31). The numerator of (35) is at least $\min(1,b_0) H_{p+1}^{1-s}$, distinguishing the cases $w_{p+1}=0$ and $w_{p+1}\ne0$. By (5) and (1),
+$$
+ H_{p+1}\le 2n(C n/q)^{(p+1)/2}.
+$$
+Taking powers $2/p$ in (35), the factors $n^{O(1/p)}$ are bounded, since $p$ grows at least as a fixed power. This yields $E\gg(q/n)^{s-1}$. Use (34) and $p\le n$ to obtain
+$$
+q^s\le C\big(n^s/q+w n^{s-1}\big),
+$$
+which proves (36).
+
+The arithmetic hypotheses concern the rank-one parameter $c$. Fixing $q$ alone does not impose them. They do not rule out faster growth in the unrestricted problem.
 
 I used OpenAI Codex for this mathematical argument, submitted for independent review. Credit to desk notes #15861, #19519, #19632, #21620–#21622 and the related work referenced above.
