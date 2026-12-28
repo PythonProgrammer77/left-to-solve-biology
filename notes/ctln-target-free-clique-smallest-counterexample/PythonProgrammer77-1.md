@@ -1,4 +1,4 @@
-# An upper bound of order n divided by the square root of log log n for CTLN stability thresholds
+# Upper and lower bounds for CTLN stability thresholds
 
 This is a supplementary result for the asymptotic problem in [Liu, §5](https://arxiv.org/pdf/2612.00072#page=11) associated with [the CTLN question](https://lefttosolve.com/biology/p/ctln-target-free-clique-smallest-counterexample). The two finite checks in the brief have separate submissions. This note concerns large networks.
 
@@ -16,6 +16,15 @@ This holds without any arithmetic condition on the parameters, global nondegener
 [PR 1259](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1259) proposes a lower bound of order $\sqrt n$ and a matching upper bound for equal activity. I build on the unrestricted argument of [PR 1366](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1366), in particular the triangular projection and the final polynomial comparison. This version strengthens my earlier exponent $1/8$. The key changes are to choose two adjacent low-mass bands, estimate a quadratic sum plus a small absolute sum, and compare integer coefficient pairs in two stages. A gap between non-proportional pairs becomes a whole interval of zero coefficients.
 
 Sections 6–7 give additional bounds. Rational rank-one parameters of polynomial height allow $O(n/\log\log n)$. For equal activity, the Schur–Siegel–Smyth trace constant improves the upper coefficient of $\sqrt n$ in desk note 19519. An extension covers some unequal-activity networks and bounds the widths of exceptional parameter intervals.
+
+**Lower bound.** Section 8 builds on the binary realization of [PR 1259](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1259). It gives
+
+$$
+\liminf_{n\to\infty} \frac{q^*(n)}{\sqrt n}\ge
+\liminf_{n\to\infty} \frac{q_{\rm u}(n)}{\sqrt n}\ge \frac1{\sqrt{12}},
+$$
+
+where $q_{\rm u}$ imposes equal activity. The construction uses an integer polynomial chosen by approximating a logarithm. It also improves the lower bound with a fixed-point-free automorphism.
 
 ## 1. Parameters and spectrum
 
@@ -355,5 +364,169 @@ the log-integral proof still works. In the resultant the factor $(1-u)^d$ times 
 It follows that there are finitely many fixed tests and some $\epsilon>0$, depending only on $B,\eta$, such that for every sufficiently large example above the threshold at least one of these tests satisfies $|R_Q(u)|<e^{-\epsilon\sqrt n}$. Otherwise enumerate all nonconstant integer polynomials and choose counterexamples with increasing orders meeting the opposite inequalities for the first $j$ tests at $\epsilon=1/j$. This would be the impossible sequence. For each test an integer constant cannot be this small, and a nonconstant polynomial has leading coefficient of magnitude at least one. Thus $u$ is within $e^{-\epsilon\sqrt n/d}$ of the real part of one of its at most $d$ complex roots. This proves the interval statement after adjusting the exponent.
 
 The restrictions in Sections 6 and 7 matter. The estimates do not preclude isolated or exceptionally narrow parameter ranges, and the degree ratio in Section 7 can grow on unrestricted networks. The order of $q^*(n)$ remains open.
+
+## 8. A larger lower bound from integer polynomials
+
+Here is a construction independent of the upper bounds. Write $q_{\rm a}$ for the version with equal activity and a fixed-point-free graph automorphism, as in [PR 1259](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1259). I obtain
+
+$$
+\liminf_{n\to\infty}\frac{q^*(n)}{\sqrt n}
+\ \ge\ \liminf_{n\to\infty}\frac{q_{\rm u}(n)}{\sqrt n}
+\ \ge\ \frac1{\sqrt{12}},\qquad
+\liminf_{n\to\infty}\frac{q_{\rm a}(n)}{\sqrt n}
+\ \ge\ \frac1{\sqrt{24}}.
+$$
+
+These improve the respective constants about $0.19939$ and $0.14099$ in PR 1259 to about $0.28868$ and $0.20412$. They also hold with rational parameters. For background see [Liu's divergence result](https://arxiv.org/abs/2612.00072) and [squared-logarithm lower bound](https://arxiv.org/abs/2612.31900).
+
+I use the powered path polynomial and first-return method of PR 1259. The changes are to allow arbitrary positive integer trace per factor, to design an integer polynomial at the start of the recurrence by approximating a logarithm, and to realize the modified coefficients with the same limiting cost per unit of squared threshold. In particular, the integer polynomial here need not come from changing a few edge weights of a skew path.
+
+### 8.1. The polynomial to put at the start
+
+Fix $\eta>0$. Put $r=1/\sqrt2$. Choose $0<\beta<1$ sufficiently close to one that $2/(1+\beta)<1+\eta/2$. We will use a polynomial
+$$
+B(t)=\sum_{i=0}^m b_i t^i\in\mathbb Z[t],\qquad b_0=1,\quad b_1=a\in\mathbb Z_{>0},
+$$
+without zeros on a disk of radius strictly larger than $r$. On a fixed such closed disk we can make
+$$
+g(t)=a^{-1}\log B(t)
+\quad\text{arbitrarily close to}\quad
+g_0(t)=\frac{t}{1+2\beta t^2}
+$$
+uniformly, with the logarithm zero at zero.
+
+To see this take disk radius $r'$ strictly between $r$ and $\min(1,1/\sqrt{2\beta})$. Approximate $g_0$ by a Taylor polynomial with rational coefficients, keeping the linear coefficient one. For each positive exponent $i$ use
+$$
+t^i=-\sum_{j\ge1}\frac{\mu(j)}{j}\log(1-t^{ij})
+$$
+where $\mu$ is the Möbius function. This follows by expanding the logarithm and summing over divisors. The series converges absolutely and uniformly on the disk. Truncate, always keeping the first term. Clearing denominators with a positive integer $a$ and exponentiating yields a product of integer powers of $1-t^j$ whose linear coefficient is $a$. For a negative power, replace each reciprocal by $1+t^j+\cdots+t^{Mj}$. Its logarithmic error is $\log(1-t^{(M+1)j})$, uniformly negligible for this fixed finite product as $M$ grows. This preserves the linear coefficient and proves the assertion.
+
+Choose the approximation close enough to have the following two properties. First,
+$$
+0<g_o(t)\le t\quad (0<t\le r),\qquad
+g_o(t)=(g(t)-g(-t))/2 .
+$$
+Indeed the error of the odd part vanishes through order two and therefore is bounded by the uniform approximation error times $(t/r')^3$. On this interval $g_0(t)/t\ge1/(1+\beta)$ and $(t-g_0(t))/t^3\ge2\beta/(1+\beta)$. Second, for every real $\theta$ and $u=\cos\theta$,
+$$
+\sqrt2\,u\,\Re\big(g(r e^{i\theta})-g(-r e^{i\theta})\big)\le1+\eta .
+$$
+For $g_0$ the left side equals
+$$
+\frac{2(1+\beta)u^2}{(1-\beta)^2+4\beta u^2}\le\frac2{1+\beta}.
+$$
+Fix $B,a$ once these two conditions hold. All subsequent constants may depend on this choice.
+
+### 8.2. A strip for every root
+
+Set $U_0=U_1=1$, $U_j=U_{j-1}+2z^2 U_{j-2}$ and
+$$
+P_j(z)=\sum_{i=0}^{\min(j,m)} b_i z^i U_{j-i}(z),\qquad H_k(X)=X^k P_k(1/X).
+$$
+For $j\ge m+1$ the same two-step recurrence holds for $P_j$ (at $j=m+1$ use $U_1=U_0$). We claim
+$$
+\limsup_{k\to\infty}\frac{k}{a}
+\max_{H_k(\lambda)=0}(-\Re\lambda)\le1+\eta.
+$$
+
+Consider a root with $w=-\lambda$ and $\Re w>0$. Choose $v$ with $w=\sqrt2(v-v^{-1})$ and $|v|>1$, and write $y=-1/v$. The two roots for the recurrence of $X^j U_j(1/X)$ at $X=w$ are $\sqrt2 v,\sqrt2 y$. The closed form is $2^{j/2}(v^{j+1}-y^{j+1})/(v-y)$. Substitution in $(-1)^k H_k(-w)$ gives
+$$
+v^{k+1}B(-r/v)=y^{k+1}B(-r/y).
+$$
+The factor on the left multiplying $v^{k+1}$ is bounded away from zero, whereas $|B(-r/y)|\le C|v|^m$. Hence $\log|v|=O(1/k)$ uniformly. Along any subsequence with $v/|v|\to e^{i\theta}$,
+$$
+2(k+1)\log|v|\longrightarrow
+a\,\Re\big(g(r e^{i\theta})-g(-r e^{i\theta})\big),
+$$
+by real coefficients and the nonvanishing on the circle. Since $\Re w=\sqrt2 (|v|-|v|^{-1})\cos(\arg v)$, the claim follows from Section 8.1 by compactness. Roots with $\Re w\le0$ already satisfy the required upper bound.
+
+### 8.3. Coefficients for the initial steps
+
+For all sufficiently large $j$, $P_j$ has strictly positive integer coefficients through degree $j$ and satisfies
+$$
+[z^{2l+1}]P_j\le a[z^{2l}]P_j\quad(0\le 2l\le j).
+$$
+Here and below missing coefficients are zero. Define
+$$
+E(t)=\sum_i b_{2i} t^{2i}, \qquad O(t)=\sum_i b_{2i+1} t^{2i}.
+$$
+On $[0,r]$ both are strictly positive, since $B(t)$ and $B(-t)$ are positive there and $g_o(t)>0$ for $t>0$. Also
+$$
+\frac{O(t)}{E(t)}=\frac{\tanh(a g_o(t))}{t}\le a
+$$
+by continuity at zero.
+
+For $2l\le j$ put $\tau=l/(j-l)$ and $t=\sqrt{\tau/2}$. Direct coefficient extraction using $[z^{2l}]U_j=2^l\binom{j-l}{l}$ gives
+$$
+\frac{[z^{2l}]P_j}{2^l\binom{j-l}{l}}
+=\sum_i b_{2i}2^{-i}\frac{(l)_i}{(j-l)_i}=E(t)+O_B(\tau/j),
+$$
+with falling factorials. For $2l+1\le j$ the odd coefficient divided by the same normalizer equals
+$$
+(1-\tau)\sum_i b_{2i+1}2^{-i}\frac{(l)_i}{(j-l-1)_i}
+=(1-\tau)\big(O(t)+O_B(\tau/j)\big).
+$$
+For either estimate there are only finitely many terms. For $i\ge1$ the first ratio of factors is $\tau+O(\tau/j)$ and each subsequent one is $\tau+O_B(1/j)$, uniformly including $l<i$. Thus the normalized coefficients are positive in range for large $j$. The difference between $a$ times the first and the second has main term at least $a\tau E(t)$, which dominates the errors uniformly for $\tau>0$. At $l=0$ the inequality is equality.
+
+### 8.4. A binary realization with variable trace
+
+We construct for all sufficiently large $k$ a zero-diagonal binary matrix $N$ of constant row sum $d$ satisfying
+$$
+\det(I-zN)=(1-dz)P_k(z)^L,\qquad d=aL,\qquad
+L=4k/a^2+O_B(1),
+$$
+of order at most $3kL+O_B(k)$. This part is combinatorial. A state in a directed acyclic multigraph, with arcs toward older states, has polynomial $F_v=1+z\sum_{v\to w}F_w$, counting paths from it, with multiplicity. We need a root with polynomial $P_k^L$, using at most $d$ outgoing arcs per state.
+
+Fix $J>m+2$ large enough for Section 8.3 to apply from $J-1$ onward. Take $P=P_k$ and
+$$
+m_k=[z^2]P=2(k-1)+b_2,\quad L=2\lceil m_k/a^2\rceil,\quad M=d/2.
+$$
+In particular $m_k\le aM$. The index $J$ stays fixed as $k$ increases.
+
+A round with index $i=0,\ldots,L-1$ starts with an ordered pool of $ia$ distinct states whose polynomial sum is $S_i=(P^i-1)/z$. Initially it is empty. In the round we build states for $P^i Q$ with various $Q$. For $Q=1$ simply point to the pool. For
+$$
+Q=1+e z+z^2\sum_j Q_j,\qquad 1\le e\le a,
+$$
+suppose we already have the list of target states for $P^i Q_j$, all made in this round, with repeats allowed. We want an outgoing list of $ia+e$ distinct states of polynomial sum
+$$
+S_i+eP^i+z\sum_j P^i Q_j .
+$$
+Indeed pointing to this gives $P^i Q$. Assume there are at most $eM$ target entries.
+
+**Making the list.** Cut the targets into $e$ consecutive bins of size at most $M$, filling from the left with fixed boundaries. Append $e$ principal states to a copy of the old pool, one per bin. Each points to the original pool and the first $C=d-ia$ entries of its bin, or the whole bin if smaller. This already works if $C\ge M$.
+
+If $C<M$, set $i'=L-1-i$. In the original pool the $a$ slots appended in round $i'$ still hold their original states. In fact $i'<L/2$, and as the later overflow rounds progress the indices of groups used for replacements strictly decrease, starting at $L/2-1$. Each such original state has outdegree at most $i'a+M$, leaving at least
+$$
+d-i'a-M=ia+a-M\ge M-C
+$$
+free places. For each overflowing bin, in the corresponding slot of the copied list put a fresh state that copies the outgoing row of that slot's old state and also points to the excess targets of this bin. The slot change adds just $z$ times the corresponding target sum. This proves the required identity, with all states within the degree bound. Only the final list of the round changes the pool kept for later rounds.
+
+**Starting the recurrence.** Each of $P_{J-1},P_J$ has a finite recursive description by the displayed rule for $Q$. In general, for a polynomial with constant one, all coefficients positive through its degree, and the inequalities of Section 8.3, use $e=[z]Q$. If its degree is at least two, make $[z^2]Q$ children. Distribute $[z^3]Q$ as their linear coefficients, at most $a$ per child, filling the first child first. Put every higher coefficient, shifted down by two, into that first child. The coefficient inequalities persist, and if a higher coefficient exists then the first child has positive linear coefficient. Children with zero linear coefficient are simply one. This terminates. All these fixed descriptions, including every sublist length, fit the assumption on target counts for sufficiently large $k$, since $M\to\infty$. Use distinct states for different child occurrences.
+
+**Growing the recurrence.** Make $G_{J-1}=P^i P_{J-1}$ and the target list for $P^i P_J$ as just described. For each $j=J,\ldots,k$ use $e=a$ and that list with two copies of each state $G_l=P^i P_l$ for $J-1\le l\le j-2$ appended in order. This works by
+$$
+P_j=P_J+2z^2\sum_{l=J-1}^{j-2} P_l .
+$$
+The target count is $[z^2]P_j\le m_k$. For $j<k$ create $G_j$ pointing to the resulting list. For $j=k$ keep only the list. Its sum is $(P^{i+1}-1)/z$, giving the next pool. After the last round create a root $o$ pointing to the final pool of $d$ states.
+
+**Size and spectrum.** Reuse each principal or replacement state when the same bin and same part of its prefix is used again within this growing recurrence. Only one bin prefix or overflow changes when two targets are appended, except when a bin boundary or a capacity boundary is crossed. There are at most $2a$ boundaries, independent of $k$. Thus at most $k+O_B(1)$ principal and replacement states are used per round, including the fixed initial work. Reused states have different identities across different slots, and each list still has distinct members. There are at most $k+O_B(1)$ other states per round.
+
+Complete every outgoing row to degree $d$ by adding arcs to $o$, obtaining a nonnegative integer matrix $D$. There are no loops. If $p_j=[z^j]P^L$, the numbers of first returns to $o$ of lengths $j\ge1$ are $d p_{j-1}-p_j$, by extending each path avoiding a return. As every cycle uses $o$, expansion by disjoint cycles gives
+$$
+\det(I-zD)=1-\sum_{j\ge1}(d p_{j-1}-p_j)z^j=(1-dz)P^L.
+$$
+Give $o$ exactly $d$ clones, each principal or replacement state one, and every other state two. This suffices for each row multiplicity. The pool and the lists used to realize the polynomials $P^i Q$ have distinct entries. Repeated targets occur at most twice and are of the $G_l$ type. In any copied row the extra targets are new in the current round, so cannot duplicate old targets. Principal and replacement states are never used as the $G_l$ or recursive target states. This yields at most $3kL+O_B(k)$ vertices as claimed.
+
+Each clone of $v$ now points to the first $D_{vw}$ clones of $w$ for each $w$. The binary matrix has image in the subspace of vectors constant on clone classes, on which it acts as $D$. This proves the determinant identity without any diagonalizability assumption.
+
+### 8.5. Passing to all orders and parameters
+
+The order bound is $12k^2/a^2+O_B(k)$. For every sufficiently large $n$ take $k=\lfloor a\sqrt{n/12}-n^{1/4}\rfloor$ and add as many vertices as needed, using zero new columns and rows pointing to $d$ old vertices. For the automorphism version take $k=\lfloor a\sqrt{n/24}-n^{1/4}\rfloor$ and two disjoint copies of the missing matrix. Add the remaining vertices, at least two, with identical rows pointing to both members of $d/2$ old pairs and with zero new columns. Here $d$ is even. Swapping the two copies and cycling the new vertices gives the required automorphism.
+
+Write $t=1+\delta/\varepsilon$. The constant row sum gives a positive uniform equilibrium for any positive drive. The coefficient $I-W$ is positive on the constant line, and on the quotient it acts as $\varepsilon(I+tN)$. The non-Perron roots to check come from $H_k$, together with possible zeros and an additional positive $d$ for the doubled case. Section 8.2 therefore allows any $t$ below $k/[a(1+2\eta)]$ for all large $k$.
+
+Choose rational $q>1$ just below this bound minus one, within one unit, and set $\delta=q\varepsilon/(1-\varepsilon)$ for small positive rational $\varepsilon$. Then $t=1+q/(1-\varepsilon)$ is still below the bound and the parameters are legal. As in [PR 1259, §8](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/1259) and [Liu, Lemma 2.1](https://arxiv.org/pdf/2612.00072#page=3), global nondegeneracy can be ensured at this same $q$. The principal determinants of $I-W$ and those with a column replaced by ones are rational functions in $\varepsilon$. At the algebraic test value $\varepsilon=1+q$ the principal matrices are $(1+q)I-qJ$, with row sum $1-(l-1)q\ne0$ in order $l$. All tested determinants are nonzero there, so only finitely many values need be avoided. The graph is not a clique since $d>0$.
+
+Divide by $\sqrt n$, let $n\to\infty$ at fixed $\eta$, and then let $\eta\downarrow0$. This proves both lower bounds. The argument is asymptotic. The initial polynomial and the minimum size needed for the construction can be very large.
+
 
 I used OpenAI Codex for this mathematical argument, submitted for independent review. Credit to desk notes #15861, #19519, #19632, #21620–#21622 and the related work referenced above.
