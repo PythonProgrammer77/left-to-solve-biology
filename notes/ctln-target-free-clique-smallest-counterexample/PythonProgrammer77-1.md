@@ -38,6 +38,8 @@ Section 15 uses a log determinant averaged over a real interval. For bounded num
 
 Section 16 gives a second proof of the general estimate (3). If every vertex subset has bounded average incident count of missing edges within it, the new method gives $q=O(n/\sqrt{\log n})$ for real parameters and $q=O(n/\log n)$ for polynomial-height rational $c$. This includes arbitrarily many degree scales and does not require bounded maximum degree.
 
+Section 17 removes the arithmetic assumption for a polynomial bound with few occupied dyadic degree scales. With $t$ the smaller number of occupied scales on the input and output sides, $q=O(n^{1-1/B})$ for $B=\max(512,32\cdot 2^t)$. Repeated differentiation and truncation reduce the degree faster than they reduce the magnitude of the trace.
+
 ## 1. Parameters and spectrum
 
 Suppose the theorem fails. Along a sequence with $n\to\infty$, put $s=\log\log n$ and $\kappa=q/n$, so $\kappa\sqrt s\to\infty$. Write $N_{ij}=1$ if $i\ne j$ and $j\to i$ is missing and zero otherwise. Let $m$ count its ones and $J$ be all ones. Define
@@ -1562,3 +1564,141 @@ $$
 S/p=O\left(\sqrt{T/s_*}+T/s_*^2\right)=o(1).
 $$
 As in Section 6, the last nonzero coefficient of $(1-u)\det(I-zA)$ has modulus at most $(n+\sqrt m)2^{-p}$. Here $p>\sqrt n/T$, contradicting the lower bound by the reciprocal denominator of $u$. This proves (48).
+
+## 17. Polynomial saving for arbitrary real parameters and few degree scales
+
+There is an absolute $C$ such that
+$$
+q\le C n^{1-1/B},\qquad B=\max(512,32\cdot 2^t), \tag{51}
+$$
+where $t$ is the smaller of the numbers of occupied dyadic scales among the positive missing row and column sums as in Section 15. This holds for **all real parameters**, uniformly even if $t$ varies. In particular any bounded number of degrees on one side now gives a polynomial improvement on (40) as $n$ grows. The exponents in (41) are stronger when its arithmetic hypotheses apply and $t$ is fixed. The very small saving in (51) is intended to exhibit a distinction in asymptotic order.
+
+One consequence is that examples with $q\ge n/(\log n)^A$ for a fixed $A>0$ require at least
+$$
+\log_2\log n-\log_2\log\log n-O_A(1)
+$$
+occupied scales on **each** side. This follows by taking logarithms in (51).
+
+The obstruction to a direct comparison of all the high coefficients is that the integer pairs in (6) can be separated by large gaps. We first get a much stronger decay estimate by comparing only within a fixed ratio of degrees. We then use a succession of derivatives and truncations. The key is to reduce degree much faster than we lose the trace, while keeping a lower bound on the real parts of all remaining roots.
+
+### 17.1. Size and spectral estimates
+
+Suppose (51) fails along a sequence with $q/n^{1-1/B}\to\infty$. Put
+$$
+g=n^{1/B},\qquad T=n/q,\qquad K=m/g^3.
+$$
+Then $1<T<g$, $g\to\infty$, $h<g/n$ and $m<pT\le ng$. In addition
+$$
+h>1/(2n).
+$$
+Indeed if $D\ge1/2$ use $ph>D$ and $p<n$. Otherwise $nc/\lambda>1/2$ and $ph>D\ge mc/\lambda>m/(2n)$, with $p\le m$.
+
+We may assume $m>n^{1/10}$. To see this, in the opposite range (2) gives $\sum|\mu_j|^2=O(m^2h)$ and $D<ph=o(1)$. There are no reciprocal pairs since $\operatorname{tr}N^2\le 8p^2 h^2+2Dm=o(1)$ by the trace calculation of Section 1. On the circle of radius $(m^2 h)^{-1/2}$ the product of the non-Perron factors is bounded in modulus by a constant, grouping conjugates and using $\sum|\Re\mu_j|\le2ph$. Thus
+$$
+M_i\le C(m^2h)^{(i-1)/2},\qquad i\ge1.
+$$
+If the shortest cycle has length $b\ge4$, Section 13.1 gives $M_b\ge cm/\lambda\ge m/(2n)$ whereas $(m^2h)^{3/2}=o(1/n)$. At $b=3$ we get $1/\lambda\le M_3=O(m^2 h)$. Now $C_4/\lambda=O(m^4h)=o(1)$ and $cW_3/\lambda\le m^2/n=o(1)$, so the same fourth-coefficient identity gives $M_4\ge1-o(1)$, impossible. In particular $K>n^{0.09}$ from now on.
+
+We claim
+$$
+\sum_{j=1}^p \log(1+g^{18}|\mu_j|^2)=o(K). \tag{52}
+$$
+For $m\le n/g^{23}$, divide the left side by $K$ and use (2) with maximum column sum at most $m$. The ratio is $O(g^{21}m h)=o(1)$.
+
+Otherwise take the side giving $t$, and use the maxima $a_1<\cdots<a_t$ of the occupied intervals. Put $a_{t+1}=+\infty$. As in Section 15, $a_1\le2T$. Stop at the first $i$ with
+$$
+a_{i+1}>a_i^2 g^{22} 2^i.
+$$
+Then $a=a_i\le g^{24\cdot 2^{i-1}-22}$. Indeed the upper recursion for $\log_g a_j+22$ starts at most at $23+\log_g 2$ and doubles with an additive $j\log_g 2$ at step $j$. After division by $2^{i-1}$ use $\sum_{j\ge1}j2^{-j}=2$.
+
+Apply (43) on this side and multiply its right side by $a^2 g^{18}$, permissible by concavity of $\log(1+x)$. After division by $K$, the terms from $\log(2n)+ph/a$ are at most
+$$
+C a^2 g^{44}(\log(2n)+g)/n=o(1)
+$$
+since $a^2g^{44}\le g^{48\cdot 2^{t-1}}\le n^{3/4}$. For a degree $d>a$ we have $d\ge a^2 g^{22} 2^{i-1}=Y$. Since $\log(1+d/a)/d$ is decreasing, the remaining contribution divided by $K$ is at most
+$$
+C a^2 g^{21}\log(1+Y/a)/Y=O(\log(g)/g).
+$$
+Here $\log(1+Y/a)=O(2^{i-1}\log g)$ by the bound on $a$. This proves (52).
+
+### 17.2. Comparing coefficients at nearby degrees
+
+Use $r=p+1$ and $M_i,H_i,A_i,P_i$ as in Sections 3 and 4. Uniformly over their index ranges,
+$$
+M_i,A_i,P_i\le g^{-9i+o(K)},\qquad H_i\le g^{1.5i+o(K)}. \tag{53}
+$$
+For the first bounds take radius $g^9$ in the product estimate, grouping conjugate factors. The logarithmic cost of the linear terms is $O(ph g^9)$. For the shifted quadratic terms use
+$$
+\log(1+g^{18}|\mu_j+h|^2)
+\le 2\log(1+g^{18}|\mu_j|^2)+2g^{18}h^2.
+$$
+The total cost is $o(K)$ by (52), $ph<g$, $g\le n^{1/512}$ and $K>n^{0.09}$. The normalized Perron factor has cost $O(\log n)$. This gives the desired coefficient bounds by Cauchy's estimate. In (5) use $m=K g^3$ and $i\log(CK/i)=O(K)$ as an upper bound. Since $g$ diverges, an $\exp(O(K))$ multiplier is $g^{o(K)}$.
+
+We next prove a decay rate independent of $t$,
+$$
+M_k\le n^{-0.23 k}\qquad(K\le k\le r). \tag{54}
+$$
+It suffices to consider $M_k>0$. For $k/5\le u\le k$, (6) and (53) bound the integer determinant of pairs at $u,k$ by
+$$
+2(n+\sqrt m)g^{(-9/5+1.5)k+o(K)}=o(1).
+$$
+So $M_u\le H_u M_k$ on this interval. In either inequality (10), each multiplier for a difference $d\ge k/4-3$ is at most
+$$
+(erh/d)^d\le (C g^4/n)^d\le n^{-0.98d}.
+$$
+All multipliers in a sum total at most $e^{rh}=g^{o(K)}$.
+
+Take $v=\lfloor0.46 k\rfloor$. For $i=v,v+1$ the first inequality (10), split at $u=k/5$, yields
+$$
+A_i\le n^{-0.24 k}+g^{0.70k}M_k.
+$$
+Indeed the earlier terms have $d\ge0.26k-1$ and $M_u\le g^{o(K)}$, and the others use the proportionality just proved. In the second inequality (10) at $k$, the indices $j<0.75k$ contribute at most $n^{-0.24k}$ by the multiplier bound and (53). For the other indices use (11) at $v$. The two remaining degrees are at least $0.29k-1$, so each corresponding $P$ coefficient is at most $g^{-2.5k}$. Thus
+$$
+M_k\le n^{-0.24k}+2e^{rh}g^{-2.5k}
+\left(n^{-0.24k}+g^{0.70k}M_k\right).
+$$
+Absorption proves (54).
+
+### 17.3. Repeated differentiation and truncation
+
+Let $G(X)=\prod_{j=1}^p(X-\mu_j)=\sum_{i=0}^p g_i X^{p-i}$, so $g_0=1$, $g_1=D$. The subscripts distinguish coefficients from the scale $g$. Start with $k=r$ and this monic polynomial of degree $k-1$. At each step $M_k>0$. While $k\ge64K$, set
+$$
+k'=\max\{j:1\le j<k/64,\ M_j>0\}.
+$$
+The index one qualifies, since $\operatorname{tr}A=nc>0$.
+
+We have the strong tail bound
+$$
+|g_i|\le n^{-0.22k}\quad(k'\le i\le p). \tag{55}
+$$
+In fact compare $u$ with $k$ throughout $k/64\le u\le k$. Now (54) applies at both indices. The determinant in (6) is bounded by
+$$
+2(n+\sqrt m)n^{-0.23 k/64}g^{1.5 k+o(K)}=o(1)
+$$
+because $1.5/512<0.23/64$. Thus $M_u\le H_u M_k\le n^{-0.226 k}$ throughout this interval. For $u>k$ use (54) directly and for $k'<u<k/64$ use the definition of $k'$. Backward substitution $|g_i|\le\sum_{u>i}M_u$ as in Section 5 gives (55).
+
+At the current step the coefficient of index $i$ in descending order is $g_i$ multiplied by a number in $[0,1]$. Differentiate to degree
+$$
+d=\lfloor 0.07(k-1)\rfloor
+$$
+and divide by the leading coefficient. This multiplies coefficients through index $d$ by $\binom di/\binom{k-1}i$, in particular the trace by $d/(k-1)\ge1/15$ for large $n$. Keep only indices $0,\ldots,k'-1$, and divide out $X^{d-k'+1}$. This gives the next monic polynomial, now of degree $k'-1$. If it is constant we take its trace to be zero. The truncation leaves the trace unchanged except when $k'=1$, and even then changes it by at most $n^{-0.22k}$ by (55). Here trace means the sum of the roots.
+
+We verify that the real-part bound survives. If the current roots have real parts greater than $-H$ with $H\ge h$, the derivative has this property by Gauss–Lucas. We claim the new polynomial has all root real parts greater than $-(1+1/\log n)H$. First, every root of the new polynomial has modulus at most $n^2$. Indeed $\sum|\mu_j|^2\le16m$ by Section 2, so $|g_i|\le (4\sqrt{pm})^i$. This bound persists through all operations, and a geometric series bounds the root moduli by $8\sqrt{pm}<n^2$. At any violating root $z$ the normalized derivative would have modulus at least
+$$
+(H/\log n)^d\ge(1/(2n\log n))^d .
+$$
+But the retained part vanishes there. By (55) the discarded part has modulus at most
+$$
+(d+1)n^{-0.22k} n^{2d}<(1/(2n\log n))^d
+$$
+for sufficiently large $n$, since $3d\le0.21k$. This proves the claim.
+
+Repeat with $k'$ in place of $k$. Every step reduces $k$ by a factor greater than 64. At termination the degree is less than $64K$. The number $w$ of steps satisfies
+$$
+w\le1+\log_{64}(r/K)\le 1+\log_{64}(2g^3).
+$$
+Thus the final real-part lower bound is at least $-2h$. Since $(3\log 15)/\log 64<2$, we have $15^w=o(g^2)$. The final negative trace, meaning minus the sum of the roots, is at least
+$$
+15^{-w}D - w n^{-0.22K} \gg K h,
+$$
+with the ratio to $Kh$ tending to infinity. Indeed $D/h>m/T>K g^2$ by (1), and $h>1/(2n)$. Yet the negative trace is at most $128Kh$ by the final degree and real-part bounds. This contradiction proves (51).
