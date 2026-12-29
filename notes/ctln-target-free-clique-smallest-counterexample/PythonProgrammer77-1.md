@@ -40,6 +40,8 @@ Section 16 gives a second proof of the general estimate (3). If every vertex sub
 
 Section 17 removes the arithmetic assumption for a polynomial bound with few occupied dyadic degree scales. With $t$ the smaller number of occupied scales on the input and output sides, $q=O(n^{1-1/B})$ for $B=\max(512,32\cdot 2^t)$. Repeated differentiation and truncation reduce the degree faster than they reduce the magnitude of the trace.
 
+Section 18 treats equitable groups of missing inputs or outputs with arbitrary real parameters. For three groups I obtain $O(n^{5/6}(\log n)^{1/3})$. More generally the exponent uses Fibonacci numbers. The square-root upper bound of Section 11 now applies also when the counts of missing output walks span at most two dimensions. A separate criterion using common integer factors gives the stronger logarithmic estimate of Section 16 for some real parameters.
+
 ## 1. Parameters and spectrum
 
 Suppose the theorem fails. Along a sequence with $n\to\infty$, put $s=\log\log n$ and $\kappa=q/n$, so $\kappa\sqrt s\to\infty$. Write $N_{ij}=1$ if $i\ne j$ and $j\to i$ is missing and zero otherwise. Let $m$ count its ones and $J$ be all ones. Define
@@ -1702,3 +1704,136 @@ $$
 15^{-w}D - w n^{-0.22K} \gg K h,
 $$
 with the ratio to $Kh$ tending to infinity. Indeed $D/h>m/T>K g^2$ by (1), and $h>1/(2n)$. Yet the negative trace is at most $128Kh$ by the final degree and real-part bounds. This contradiction proves (51).
+
+## 18. Equitable partitions and integer factors
+
+Let $F_1=F_2=1$ and $F_{j+2}=F_{j+1}+F_j$. Suppose either $N$ or its transpose admits a partition into $t\ge3$ nonempty groups such that every row in a given group has the same number of ones in each group of columns. Put $f=F_{t+1}$. I obtain, for arbitrary legal parameters,
+$$
+q\le C n^{1-1/(2f)} (\log(2n))^{(f-1)/(2f)}. \tag{56}
+$$
+The constant is absolute. For three groups this gives $O(n^{5/6}(\log n)^{1/3})$, for four $O(n^{9/10}(\log n)^{2/5})$. The three-group bound also holds for three rationally independent activity levels. Indeed, subtract the equilibrium equations within each activity class. The difference of the missing input counts from the three classes must be zero by independence, giving the partition on the input side.
+
+This is a bound in terms of equitable groups, which impose more structure than a list of different degrees. In particular for $q\ge n/(\log n)^A$ with fixed $A>0$, every such partition requires
+$$
+t\ge\log_\varphi\log n-\log_\varphi\log\log n-O_A(1),
+\qquad \varphi=(1+\sqrt5)/2 .
+$$
+This follows by taking logs in (56) and using $F_{t+1}\le\varphi^t$. For at most two groups, Sections 11 and 18.6 give the stronger square-root upper bound on both sides.
+
+### 18.1. The zero trace obstruction
+
+Take a sequence contradicting (56) by an unbounded factor tending to infinity. Then $T=n/q\le n^{1/6}$ eventually and we can assume $t\le\log n$, since otherwise $n^{1/(2f)}$ stays bounded and $q<n$ by (1). Use the indicated side of the matrix as $N$ below. Its transpose has the same characteristic polynomials with $cJ$ added for each $c$, and all the scalar walk counts $W_j$ are unchanged. We use full support on the original side only.
+
+Let $Q$ be the $t$ by $t$ matrix of counts and $s=\operatorname{tr} Q$. On the space of vectors constant on each group, $A$ has matrix $Q+c\mathbf1 b^T$, where $b$ lists group sizes. Its Perron root is $\lambda$, since its positive eigenvector lifts to a positive eigenvector. The sum of its other eigenvalues is $s-D$, giving $D<s+t h$. We show $s\ge1$ eventually.
+
+Otherwise pass to a subsequence with $s=0$. Then $D<t h$, $m< tT$ by $D/h>m/T$ in (1), and $nc/\lambda=1-o(1)$. With $Y=tmh$ we have
+$$
+Y\le (\log n)^2 n^{-2/3},\qquad
+\sum |\mu_i|^2=O(Y),\qquad \sum|\Re\mu_i|=O(\sqrt Y).
+$$
+Use (2) with $R\le m$ and $p\le m$, noting $m h=o(1)$. The trace identity in (32), or its derivation with $c(nD-m)\le DR$, gives $\operatorname{tr} N^2=O(Y)$. Hence there is no reciprocal pair eventually. By the conjugate-pair product estimate on $|z|=Y^{-1/2}$ as in Section 13.1,
+$$
+M_i\le C Y^{(i-1)/2}\quad(i\ge1).
+$$
+Here the Perron factor divided by $\lambda$ has modulus at most $1+Y^{-1/2}$.
+
+Let $g\ge3$ be the shortest cycle length. By the first-cycle identity in Section 13.1,
+$$
+M_g=(C_g+cW_{g-1})/\lambda\ge c m/\lambda\ge m/(2n)
+$$
+eventually, using monotonicity of the positive-length walk counts on the original side. For $g\ge4$ this contradicts $nY^{3/2}/m\le n t^2 T^{1/2} h^{3/2}=o(1)$. At $g=3$ we have $1/\lambda\le M_3=O(Y)$, so $C_4/\lambda=O(m^2 Y)=o(1)$ and $cW_3/\lambda\le m^2/n=o(1)$. Now $M_4=|-C_4+c(nC_3-W_3)|/\lambda\ge1-o(1)$, also impossible. This proves the assertion even when $c$ varies and approaches zero.
+
+### 18.2. The integer quotient and the largest group degree
+
+On the quotient by the space of group-constant vectors, the induced actions of $N$ and $A$ are identical. The characteristic polynomial there is monic integral by division by the monic characteristic polynomial of $Q$. Write $l$ for the number of nonzero quotient roots $\xi_j$, counted with multiplicity. They sum to $-s$, and their product is a nonzero integer. Thus
+$$
+l>s/h>s q,\qquad l\le\sum|\xi_j|^2,\qquad
+\sum\log(1+|\xi_j|^2/x^2)\ge l\log(1+1/x^2)\quad(x>0).
+\tag{57}
+$$
+The last bound is Jensen's inequality in the log moduli. In particular $s\le nh<T$ and $D<2s$ eventually.
+
+Order the groups by nondecreasing row degrees $d_1,\ldots,d_t$ on the chosen side. Write $a_0=2T$, $a_i=\max(2T,d_i)$, so $a_1=2T$ since $m<nT$. From (2) applied on the side with maximum column sum $d_t$ and using (57),
+$$
+l\le 8T^2+4s d_t.
+$$
+Since $T^2=o(q)$, this forces $a_t\ge q/8$ eventually.
+
+### 18.3. Deleting whole groups
+
+For $1\le i<t$ suppose $d_{i+1}>2T$. Set $x=\sqrt{a_i a_{i-1}}$ and let $L$ be the matrix obtained by zeroing rows of groups above $i$. There are $k\ge1$ such rows. The two-step estimate uses the two largest retained degree bounds.
+$$
+\|L^2\|_\infty\le 2a_i a_{i-1}.
+$$
+Indeed a row in a group below $i$ has sum at most $a_{i-1}$ before the second step. A row in group $i$ has at most $Q_{ii}\le s\le T$ entries into group $i$ itself. Each of its other entries can continue in at most $a_{i-1}$ ways. This proves the bound including $i=1$.
+
+For $z=u/(2x)$ with $1/4\le u\le1/2$ this gives $\|(I-zL)^{-1}\|_\infty\le 2(1+za_i)$ by summing even and odd powers separately. We have $0<\det(I-zL)\le1$ as in Section 15.1. In its determinant factorization the $k$ altered rows before the common $cJ$ correction now have norm at most $1+2zn(1+za_i)$ in $\ell^1$, bounded by $C n^2$. The common correction row has norm at most $2zcn(1+za_i)$. Multilinearity and Hadamard thus give
+$$
+|\det(I-zA)|\le (C n^2)^k (1+C n^2 cn/x).
+$$
+Average logarithms and apply (44) with divisor $2x$. The Perron factor contributes at least $\log(1+\lambda/(2x))-C$ and absorbs the $c$ dependence. The sum of the positive real parts of all non-Perron roots is at most $ph$. Since $k\ge1$, this gives
+$$
+\sum_{j=1}^p\log(1+|\mu_j|^2/(4x^2))\le C(k\log(2n)+T/x).
+\tag{58}
+$$
+
+### 18.4. Uniform iteration
+
+Take an absolute constant $C_1\ge2$ large enough below and put $H=C_1\log(2n)$. Define $B_0=B_1=2T$ and $B_{i+1}=HT B_i B_{i-1}$. Then
+$$
+B_i=2^{F_{i+1}} H^{F_{i+1}-1} T^{2F_{i+1}-1}\quad(1\le i\le t).
+$$
+In our contradiction sequence $B_t=o(q)$. Indeed $B_t/q$ is at most $\big(C_2 n^{1-1/(2f)}(\log(2n))^{(f-1)/(2f)}/q\big)^{2f}$ for an absolute $C_2$. This argument is uniform as $t$ varies.
+
+We claim $a_i\le B_i$ throughout. The base is immediate. In the induction step it suffices to consider $d_{i+1}>2T$. Then $x^2\le B_i B_{i-1}\le B_t=o(q)$, so $Tx/l\le T x/q=o(1)$ since $T=o(\sqrt q)$. By (57) the left side in (58) is at least $l/(8x^2)$, and the term $CT/x$ can be absorbed. Consequently
+$$
+l\le C' k x^2 \log(2n),\qquad
+d_{i+1}\le m/k\le C' (m/l)x^2 \log(2n).
+$$
+Here $p\le l+t-1$ and $l>q$ give $m/l<pT/l\le2T$. Taking $C_1\ge 2C'$ proves the induction. This contradicts $a_t\ge q/8$, proving (56).
+
+### 18.5. A criterion without any partition
+
+There is also a way to recover the stronger logarithmic bound in (48) for real parameters without counting degree scales. Suppose the two coefficient polynomials in the characteristic pencil
+$$
+\det(XI-N-cJ)=V(X)+cW(X)
+$$
+have a common monic integer factor with at least $\alpha p$ **nonzero** roots counted with multiplicity, for some fixed $\alpha>0$. Then
+$$
+q=O_\alpha(n/s_*),
+$$
+with $s_*$ as in Section 16. In fact those roots are non-Perron since $\lambda>\rho(N)$. Their product in modulus is at least one after removing zero roots, so $S\ge\alpha p$. In a violating sequence $T=o(s_*)$. For $m<\sqrt n$, (2) gives $S/m\le n^{-1/5}$ eventually and $m/p<T\le\log n$. For $m\ge\sqrt n$ use $S/p=O(\sqrt{T/s_*}+T/s_*^2)$ in Section 16.3. Both contradict $S/p\ge\alpha$.
+
+For example, it suffices that the span of $\mathbf1,N\mathbf1,N^2\mathbf1,\ldots$ have dimension at most $(1-\alpha)p$, on either side of the matrix. Indeed this rational invariant space contains the image of the perturbation. As in Section 18.2 its quotient gives such a common factor, since the number of nonzero roots lost is at most the dimension of the space. The criterion also applies when the pencil shares a large factor for a different reason.
+
+### 18.6. Two dimensions on the output side
+
+In fact the two-dimensional result in Section 11 extends to the other side. Suppose
+$$
+\dim\operatorname{span}\{\mathbf1,N^T\mathbf1,(N^T)^2\mathbf1,\ldots\}\le2.
+$$
+Then the upper coefficient in (27) still holds, for arbitrary real parameters. This applies in particular to equitable partitions into two groups on the output side. The equilibrium of the original graph need not give a positive equilibrium after transposition.
+
+Suppose along a sequence $q/\sqrt n\ge 1/\sqrt\Lambda+\eta$ with $\eta>0$. Let $U$ be the displayed rational invariant space and $Q=N^T|_U$. It contains the Perron eigenvalue $\rho=\rho(N)\ge1$ in its spectrum. Indeed a nonzero nonnegative left Perron vector of $N^T$ restricts to a nonzero functional on $U$ since $\mathbf1\in U$. The same argument applies to $A^T$. Dimension one gives (28) directly with $s=\rho$, using the transpose for the invariant space and the spectrum. Take dimension two, and write $s=\operatorname{tr} Q$. Its characteristic polynomial is monic integral, and as before $s>D-h$, so $s\ge0$. If $s=0$ then $m<T=O(\sqrt n)$, giving a zero row of $N^T$. Evaluation in this coordinate is a nonzero left null vector on $U$. This would make the two eigenvalues $0,\rho$, contradicting $s=0$. Thus $s\ge1$.
+
+Let $x>0$ solve $(hI+A)x=\mathbf1$ on the **original** side after scaling the drive. Then
+$$
+1-c\mathbf1^T x>0
+$$
+since $(hI+N)x$ is strictly positive. Put $B=(hI+A^T)|_U$. Its determinant is positive by stability, and $B^{-1}\mathbf1$ coincides with $(hI+A^T)^{-1}\mathbf1$. The determinant lemma on $U$ and transposition of the scalar give
+$$
+\det(hI+Q)=\det B\,(1-c\mathbf1^T B^{-1}\mathbf1)
+=\det B\,(1-c\mathbf1^T x)>0.
+$$
+The second eigenvalue of $Q$ is real. Since the first is $\rho>0$, the second is greater than $-h$. In particular $\rho<s+h$ and
+$$
+\operatorname{tr} Q^2=s^2-2\det Q<s^2+2sh+2h^2.
+$$
+
+As in Section 11.1, in the monic integer quotient polynomial remove all irreducible factors supported on the imaginary axis. The remaining $l$ roots have real parts $-h<x_i\le s+h$, sum $-s$, and sum of squares of the **roots** at least $-\operatorname{tr}Q^2$. In particular $s<lh$. Using $x_i^2\le s x_i+h(s+h)$,
+$$
+\sum |\xi_i|^2
+\le -s^2+2(l+1)hs+2(l+1)h^2
+\le ((l+1)^2+2(l+1))h^2 .
+$$
+Since $l>s/h\ge1/h\to\infty$ and $l\le n$, the average on the left has upper limit strictly below $\Lambda$. The integer resultant and measure argument of Section 11.1 applies unchanged, giving the contradiction.
