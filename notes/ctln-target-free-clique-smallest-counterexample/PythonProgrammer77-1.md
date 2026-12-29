@@ -42,6 +42,8 @@ Section 17 removes the arithmetic assumption for a polynomial bound with few occ
 
 Section 18 treats equitable groups of missing inputs or outputs with arbitrary real parameters. For three groups I obtain $O(n^{5/6}(\log n)^{1/3})$. More generally the exponent uses Fibonacci numbers. The square-root upper bound of Section 11 now applies also when the counts of missing output walks span at most two dimensions. A separate criterion using common integer factors gives the stronger logarithmic estimate of Section 16 for some real parameters.
 
+Section 19 treats permutation symmetries. In the Cayley case, with $r$ reciprocal missing neighbors per vertex, it gives $(q+1)^2(r+2)<n-1$ for sufficiently large $q$. There are also orbit bounds extending to unequal activities and a necessary degree bound for all equal-activity networks.
+
 ## 1. Parameters and spectrum
 
 Suppose the theorem fails. Along a sequence with $n\to\infty$, put $s=\log\log n$ and $\kappa=q/n$, so $\kappa\sqrt s\to\infty$. Write $N_{ij}=1$ if $i\ne j$ and $j\to i$ is missing and zero otherwise. Let $m$ count its ones and $J$ be all ones. Define
@@ -1837,3 +1839,88 @@ $$
 \le ((l+1)^2+2(l+1))h^2 .
 $$
 Since $l>s/h\ge1/h\to\infty$ and $l\le n$, the average on the left has upper limit strictly below $\Lambda$. The integer resultant and measure argument of Section 11.1 applies unchanged, giving the contradiction.
+
+
+## 19. Symmetry and reciprocal missing edges
+
+The following bounds concern noncliques with a stable full-support equilibrium, for arbitrary legal parameters. In particular, the constant in the upper bound for Cayley networks drops below the one in Section 7. I do not know if the bound is attained within this class.
+
+* Suppose a group of automorphisms acts regularly on the vertices, i.e. from each vertex to each vertex there is exactly one group element. Equivalently, the underlying digraph is a Cayley digraph of a finite group. The group can be nonabelian. Write $r$ for the number of neighbors per vertex for which **both** directions are missing. For all sufficiently large $q$,
+$$
+(q+1)^2(r+2)< n-1 . \tag{59}
+$$
+In particular the limsup coefficient of $\sqrt n$ is at most $1/\sqrt2$, or at most $1/\sqrt3$ if there is even one reciprocally missing pair.
+* A transitive action with multiplicity-free complex permutation representation precludes such a stable equilibrium at **any** legal parameters. This includes the abelian Cayley case. More generally, an abelian group with $t$ equally sized orbits gives $q<2t-1$. Nontransitive actions need no assumption of equal activity here.
+* For equal activity without symmetry, writing $d$ for the constant row sum of the missing matrix, the degree itself must satisfy
+$$
+\frac{d}{q+1}\ \ge\ dh\ \ge\
+\Lambda+\frac{\operatorname{tr}N^2}{n-1}-o(1)
+\qquad(q\to\infty). \tag{60}
+$$
+The error is uniform, even if the second term grows. The same holds with constant column sum $d$. Thus a near-extremal example for the Section 7 upper coefficient would have $o(n)$ reciprocally missing pairs. Indeed $d<(n-1)h$ by trace on the quotient by constants.
+
+### 19.1. Keep the imaginary parts
+
+For (60) transpose if needed. As in Section 7, the non-Perron list for $A$ consists of the roots of the monic integer polynomial $\det(XI-N)/(X-d)$, since the constant line is invariant. Remove all rational irreducible factors having only imaginary roots, including zero, with multiplicity. Write $\xi_i=x_i+i y_i$ for the $l$ remaining roots, using real $x_i,y_i$. We have
+$$
+\sum x_i=-d,\qquad -h<x_i\le d,\qquad
+\sum |x_i|\le2lh,\qquad l>d/h\to\infty .
+$$
+Here $d\ge1$ and $|\xi_i|\le d$ by the row sums. The sum of squares of removed roots is nonpositive. Therefore
+$$
+\sum y_i^2\le d^2-\operatorname{tr}N^2+\sum x_i^2
+\le (l+1)dh-\operatorname{tr}N^2 ,
+$$
+using $x_i^2\le(d-h)x_i+dh$. In particular
+$$
+\frac1l\sum y_i^2\le dh+h^2-\frac{\operatorname{tr}N^2}{n-1}. \tag{61}
+$$
+
+To see why it suffices to bound this moment, suppose (60) fails for $dh$ by a fixed positive amount. On this sequence (61) has upper limit strictly below $\Lambda$. There is no need for a uniform second moment of the real parts. The empirical laws of $\xi_i$ are tight by the bounds on the first absolute moment of $x_i$ and the second moment of $y_i$. A subsequential limit is supported on the imaginary axis. Its image $\nu$ under $z\mapsto-z^2$ is supported on $[0,\infty)$ and has first moment strictly below $\Lambda$, by lower semicontinuity applied to $(\Im z)^2$.
+
+For every nonconstant integer polynomial $P$, delete factors shared with $P(-X^2)$ in the remaining monic polynomial, as in Section 7.3. Each fixed shared irreducible factor must eventually have a root with strictly positive real part, since fixed negative real parts are excluded and purely imaginary factors were removed. Thus only $o(l)$ roots are deleted by the bound on $\sum|x_i|$. The absolute resultant is at least one. The mean over all $l$ of the logarithms $\log|P(-\xi_i^2)|$ on the undeleted roots, assigning the deleted terms zero, is therefore nonnegative. The positive tails are uniformly integrable since the logarithmic growth in $|\xi_i|$ is sublinear and the first absolute moments of $\xi_i$ are uniformly bounded. The measures omitting the deleted points, with mass $1/l$ per retained point, still converge weakly after mapping. Truncation as in Section 7.3 gives $\int\log|P|\,d\nu\ge0$. Section 7.1 contradicts the strict upper bound on the mean. This proves (60) since $1/h>q+1$.
+
+### 19.2. An integer trace inequality for a permutation action
+
+Let $H$ be any subgroup of the automorphism group. Let $Q$ denote the quotient of $N$ on its $t$ vertex orbits as in Section 18, and $s=\operatorname{tr}Q$. Decompose the complex permutation representation. For each occurring nontrivial irreducible character $\chi$, write $d_\chi$ for its degree and $m_\chi$ for its multiplicity. Take each real-valued character singly with $e_\chi=1$, and take one representative from each nonreal conjugate pair with $e_\chi=2$. Real-valued here includes quaternionic type. Define
+$$
+k_\chi=\lceil e_\chi m_\chi h\rceil-1 .
+$$
+Then
+$$
+0\le s\le\sum_\chi d_\chi k_\chi . \tag{62}
+$$
+
+Here are details of the integrality step. On the isotypic component for $\chi$, Schur's lemma gives $N=I_{d_\chi}\otimes B_\chi$ in suitable coordinates, and $J$ vanishes. Thus all roots of $B_\chi$ have real parts greater than $-h$. Its trace $b_\chi$ is an algebraic integer, being a sum of eigenvalues of $N$. For permutation matrices $U_g$ the standard central projection formula gives
+$$
+b_\chi=\frac1{|H|}\sum_{g\in H}\overline{\chi(g)}\operatorname{tr}(U_g N).
+$$
+Indeed the sum with $N$ dropped and $U_g$ kept as a matrix, multiplied by $d_\chi$, acts as the isotypic projection by character orthogonality. See also [Savage, §1.3.3](https://alistairsavage.ca/mat5145/notes/MAT5145-Modern_group_theory.pdf#page=32).
+
+Thus $b_\chi$ belongs to the $|H|$-th cyclotomic field and is carried to $b_{\sigma\chi}$ by every Galois automorphism $\sigma$. To recall why the indices permute, the same projection formula in the regular representation gives the primitive central idempotents. Their entries lie in this field since group elements have finite order. Field automorphisms permute these idempotents by primitivity, as any decomposition into sums of them already lies in the field. Comparing identity coefficients gives preservation of degrees, and comparing all coefficients gives the asserted action on characters. Multiplicities are preserved by the integer-valued permutation character and orthogonality. Complex conjugation commutes with this action.
+
+Let $T_\chi=b_\chi$ for a real-valued character and $T_\chi=b_\chi+\overline{b_\chi}$ for a pair. All conjugates of this real algebraic integer are greater than $-e_\chi m_\chi h$. Hence $T_\chi+k_\chi+1$ is totally positive. The arithmetic mean of its conjugates is at least one, by the geometric mean and the nonzero integer norm. The Galois average of $T_\chi$ is therefore at least $-k_\chi$. Averaging
+$$
+0=\operatorname{tr}N=s+\sum_\chi d_\chi T_\chi
+$$
+over the whole cyclotomic Galois group proves (62).
+
+### 19.3. Orbit bounds
+
+Let $M=\max_\chi e_\chi m_\chi$, set to zero for an empty list. Write $a$ for the smallest size of a vertex orbit with a nonzero missing row. Then
+$$
+q<\max\{M-1,n/a\}.
+$$
+For an action with no zero rows of $N$, one can replace $n/a$ by $t-2$. For a transitive action we have simply $q<M-1$.
+
+Indeed if $q\ge M-1$, all $k_\chi=0$ since $1/h>q+1$. So $s=0$ by (62). For a transitive action this already contradicts $s=d\ge1$. In general the quotient $Q+c\mathbf1 b^T$, with $b$ listing the orbit sizes, contains the Perron root $\lambda=nc+D$ and has other eigenvalues summing to $-D$. If $j$ orbits have nonzero missing rows, its rank is at most $j+1$, so $D/h<\min(j,t-1)$ by stability. Since $m\ge ja$, (1) gives $q<n/a$. If every row is nonzero, $D\ge1$ by the minimum row sum of $A$, giving $q<t-2$.
+
+In particular, multiplicity-free transitive actions give $M\le2$, impossible as $q>1$. For abelian actions each orbit contributes at most one copy of each character, by restricting an eigenfunction to one orbit where it is determined by one value. Thus $M\le2t$ and the equal-size case gives the claimed bound.
+
+### 19.4. Cayley networks
+
+The representation for a regular action is the regular representation, so $m_\chi=d_\chi$ and $\sum_\chi e_\chi d_\chi^2=n-1$. Now $s=d$ and $\operatorname{tr}N^2=nr$ with $r$ a nonnegative integer. Put $L=(n-1)h^2$ and $K=\sum_\chi k_\chi^2/e_\chi$. By construction $K$ is an integer multiple of $1/2$ and $K<L$, since $0\le k_\chi<e_\chi d_\chi h$. Cauchy–Schwarz in (62) gives
+$$
+dh\le h\sum_\chi d_\chi k_\chi\le \sqrt{LK}.
+$$
+If $L\le r+2$, then $K\le r+3/2$. Consequently $dh\le\sqrt{(r+2)(r+3/2)}<r+7/4$, contradicting (60) for $q$ sufficiently large since $\Lambda>7/4$. This proves $L>r+2$ and hence (59). In particular the proof allows $r$ to vary along the sequence.
